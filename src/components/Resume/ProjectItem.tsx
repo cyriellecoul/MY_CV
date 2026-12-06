@@ -16,7 +16,7 @@ export function ProjectItem({ title, description, techs, url, googlePlay, appleS
     <div className="py-3 px-3 -mx-3 rounded-lg hover:bg-resume-primary/5 transition-colors">
       <div className="flex items-start gap-3 mb-1">
         {logo && (
-          <div className="flex-shrink-0 w-8 h-8 mt-0.5">
+          <div className="flex-shrink-0 w-10 h-10">
             <img
               src={logo}
               alt={`${title} logo`}
