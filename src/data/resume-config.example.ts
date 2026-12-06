@@ -130,8 +130,8 @@ export const resumeConfig: ResumeConfig = {
       techs: [
         'Développement Android',
         'Conception d’interfaces mobiles',
-        'Tests fonctionnels, automatisés et de régression',
         'Analyse des besoins',
+        'Tests fonctionnels, automatisés et de régression',
         'Résolution de problèmes',
         'Documentation technique',
         'Implication active',
