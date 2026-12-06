@@ -67,6 +67,7 @@ export interface Project {
   url?: string
   googlePlay?: string
   appleStore?: string
+  logo?: string
 }
 
 // ===== EDUCATION =====
