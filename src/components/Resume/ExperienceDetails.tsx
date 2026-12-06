@@ -20,6 +20,15 @@ interface ExperienceDetailsContentProps {
   variant: 'inline' | 'modal'
 }
 
+export function renderBoldText(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={i}>{part.slice(2, -2)}</strong>
+    }
+    return part
+  })
+}
+
 export function ExperienceDetailsContent({
   context1,
   context2, 
@@ -33,27 +42,17 @@ export function ExperienceDetailsContent({
 }: ExperienceDetailsContentProps) {
   const MAX_INLINE_TASKS = 10
 
-  function renderBoldText(text: string) {
-    return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) => {
-      if (part.startsWith('**') && part.endsWith('**')) {
-        return <strong key={i}>{part.slice(2, -2)}</strong>
-      }
-      return part
-    })
-  }
-
-
   return (
     <div className="space-y-3">
       {variant === 'modal' && description && (
-        <p className="text-sm text-resume-text-secondary leading-relaxed">{description}</p>
+        <p className="text-sm text-resume-text-secondary leading-relaxed">{renderBoldText(description)}</p>
       )}
 
       <p className="text-sm text-resume-text-secondary italic border-l-2 border-resume-primary/30 pl-3">
-        {context1}
+        {renderBoldText(context1)}
       </p>
       <p className="text-sm text-resume-text-secondary italic border-l-2 border-resume-primary/30 pl-3">
-        {context2 ? context2 : ''}
+        {context2 ? renderBoldText(context2) : ''}
       </p>
 
 

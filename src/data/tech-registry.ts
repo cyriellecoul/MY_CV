@@ -36,6 +36,7 @@ const TECH_REGISTRY = {
   'C#': { color: '#512BD4' },
   'Swift': { color: '#F05138' },
   'Kotlin': { color: '#7F52FF' },
+  'Jetpack Compose': { color: '#4285F4' },
   'Dart': { color: '#0175C2' },
   'Objective-C': { color: '#FF00C2' },
 
@@ -106,6 +107,10 @@ const TECH_REGISTRY = {
   'Souci du détail': { color: '#FF6A00' },
   'Esprit d’analyse': { color: '#A6FF00' },
   'Gestion des risques': { color: '#FF6A00' },
+  'Développement Android': { color: '#00B8FF' },
+  'Conception d’interfaces mobiles': { color: '#B54732' },
+  'Implication active': { color: '#007A78' },
+  'Documentation technique': { color: '#8C5A00' },
   'Tests fonctionnels, automatisés et de régression': { color: '#326CE5' },
   'Résolution de problèmes': { color: '#FF9E00' }
 

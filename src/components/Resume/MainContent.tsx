@@ -37,7 +37,7 @@ export function MainContent() {
         </p>
 
         {personal.titleSpecialized && (
-          <p className="text-ml text-resume-text-secondary tracking-widest mt-2 italic">
+          <p className="text-ml text-resume-text-secondary tracking-widest mt-2 italic whitespace-pre-line">
             <strong> {resolve(personal.titleSpecialized)} </strong>
           </p>
         )}

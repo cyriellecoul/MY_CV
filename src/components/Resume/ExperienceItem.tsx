@@ -4,7 +4,7 @@ import { useBreakpoints } from '@/lib/hooks/useBreakpoints'
 import { Modal } from '@/components/ui/Modal'
 import { cn } from '@/lib/utils'
 import { TechBadge } from './TechBadge'
-import { ExperienceDetailsContent } from './ExperienceDetails'
+import { ExperienceDetailsContent, renderBoldText } from './ExperienceDetails'
 
 interface ExperienceItemProps {
   year: string
@@ -103,7 +103,7 @@ export function ExperienceItem({
               )}
             </div>
             <p className="text-ms text-resume-text-secondary mt-0.5 font-extrabold">{role}</p>
-            <p className="text-sm text-resume-text-secondary/80 mt-1 line-clamp-3">{description}</p>
+            <p className="text-sm text-resume-text-secondary/80 mt-1 line-clamp-3">{renderBoldText(description)}</p>
 
             <div className="flex flex-wrap gap-1.5 mt-2">
               {techs.map((tech) => (
