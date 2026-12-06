@@ -31,9 +31,10 @@ export function LanguageToggle() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold tracking-wide bg-resume-primary/10 text-resume-primary hover:bg-resume-primary/20 transition-colors cursor-pointer"
+        className="flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold tracking-wide bg-resume-primary/10 text-resume-primary hover:bg-resume-primary/20 transition-colors cursor-pointer"
         aria-label="Select language"
         aria-expanded={isOpen}
+        aria-haspopup="listbox"
       >
         {labels[language]}
         <motion.div animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.2 }}>
@@ -48,7 +49,7 @@ export function LanguageToggle() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 mt-1  ounded-lg bg-resume-bg-card border border-resume-primary/15"
+            className="absolute right-0 z-50 mt-1 min-w-24 overflow-hidden rounded-lg border border-resume-primary/15 bg-resume-bg-card shadow-lg"
             role="listbox"
             aria-label="Language"
           >
@@ -58,7 +59,7 @@ export function LanguageToggle() {
                   onClick={() => handleSelect(lang)}
                   role="option"
                   aria-selected={lang === language}
-                  className={`w-full px-3 py-2 text-xs font-semibold tracking-wide text-left transition-colors cursor-pointer ${
+                    className={`min-h-11 w-full px-4 py-3 text-sm font-semibold tracking-wide text-left transition-colors cursor-pointer ${
                     lang === language
                       ? 'bg-resume-primary/15 text-resume-primary'
                       : 'text-resume-text-secondary hover:bg-resume-primary/5 hover:text-resume-primary'

@@ -30,7 +30,7 @@ function SidebarPhoto({ photo, name, emoji }: { photo?: string; name: string; em
   if (!photo || hasError) {
     return (
       <div className="flex justify-center mb-6">
-        <div className="w-32 h-32 rounded-full bg-gradient-to-br from-resume-primary to-resume-primary-light flex items-center justify-center border-4 border-resume-bg/30 shadow-lg">
+        <div className="w-40 h-40 rounded-full bg-linear-to-br from-resume-primary to-resume-primary-light flex items-center justify-center border-2 border-resume-bg/30 shadow-lg">
           <span className="text-4xl">{emoji || '👨‍💻'}</span>
         </div>
       </div>
@@ -45,14 +45,14 @@ function SidebarPhoto({ photo, name, emoji }: { photo?: string; name: string; em
         onAnimationComplete={() => setIsSpinning(false)}
         animate={{ rotateY: isSpinning ? 360 : 0 }}
         transition={{ duration: PHOTO_ANIMATION_DURATION, ease: 'easeInOut' }}
-        className="relative w-32 h-32 cursor-pointer"
+        className="relative w-40 h-40 cursor-pointer"
         style={{ transformStyle: 'preserve-3d' }}
         role="button"
         tabIndex={0}
         aria-label={`Photo of ${name} — click to flip`}
       >
         <div
-          className="absolute inset-0 rounded-full overflow-hidden border-4 border-resume-bg/30 shadow-lg"
+          className="absolute inset-0 rounded-full overflow-hidden border-2 border-resume-bg/30 shadow-lg"
           style={{ backfaceVisibility: 'hidden' }}
         >
           <img
@@ -64,7 +64,7 @@ function SidebarPhoto({ photo, name, emoji }: { photo?: string; name: string; em
           />
         </div>
         <div
-          className="absolute inset-0 rounded-full border-4 border-resume-bg/30 shadow-lg bg-gradient-to-br from-resume-primary to-resume-primary-light flex items-center justify-center"
+          className="absolute inset-0 rounded-full border-2 border-resume-bg/30 shadow-lg bg-linear-to-br from-resume-primary to-resume-primary-light flex items-center justify-center"
           style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
         >
           <span className="text-4xl">{emoji || '👨‍💻'}</span>
@@ -79,7 +79,7 @@ export function Sidebar() {
   const { personal, contact, skills, hobbies, labels } = resumeConfig
 
   return (
-    <div className="md:w-[38%] bg-gradient-to-b from-resume-sidebar-from to-resume-sidebar-to p-8">
+    <div className="md:w-[38%] bg-linear-to-b from-resume-sidebar-from to-resume-sidebar-to p-8">
       {/* Photo / Profile image — priority: config > auto-detected > emoji fallback */}
       <SidebarPhoto
         photo={(personal.photo || detectedAssets.photo) ? assetUrl(personal.photo || detectedAssets.photo!) : undefined}
@@ -127,17 +127,12 @@ export function Sidebar() {
                     return (
                       <div
                         key={`${name}-${j}`}
-                        className="flex items-center gap-2 px-3 py-1 rounded-lg
-          bg-resume-card/60 border border-resume-border/60
-          text-ml text-resume-text-secondary"
+                        className="flex w-full items-center justify-between gap-3 rounded-lg border border-orange-300/50 border-l-4 border-l-orange-400 bg-orange-50/80 px-3 py-2 text-sm text-resume-text dark:border-orange-400/30 dark:bg-orange-400/10"
                       >
-                        <span className=" bg-resume-border/40 text-resume-text-secondary ">
-                          {name}
-                        </span>
+                        <span className="font-semibold">{name}</span>
 
                         {level && (
-                          <span className="text-ml px-2 py-0.5 rounded-md text-resume-primary font-bold
-           ">
+                          <span className="rounded-md bg-orange-200/60 px-2 py-1 text-xs font-bold text-orange-800 dark:bg-orange-400/15 dark:text-orange-200">
                             {level}
                           </span>
                         )}

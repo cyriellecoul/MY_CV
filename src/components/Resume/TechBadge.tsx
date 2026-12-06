@@ -1,4 +1,4 @@
-import { getTechColor } from '@/data/tech-registry'
+import { getTechColor, getTechLightBackground } from '@/data/tech-registry'
 
 interface TechBadgeProps {
   tech: string
@@ -68,7 +68,7 @@ export function TechBadge({ tech, color: colorOverride }: TechBadgeProps) {
       <span
         className="px-2 py-1 rounded text-xs font-medium dark:hidden"
         style={{
-          backgroundColor: `${color}20`,
+          backgroundColor: getTechLightBackground(tech) ?? `${color}20`,
           color: isLight ? '#374151' : color,
         }}
       >

@@ -5,7 +5,7 @@ import { useBreakpoints } from '@/lib/hooks/useBreakpoints'
 import { Modal } from '@/components/ui/Modal'
 import { cn } from '@/lib/utils'
 import { TechBadge } from './TechBadge'
-import { ExperienceDetailsContent } from './ExperienceDetails'
+import { ExperienceDetailsContent, renderBoldText } from './ExperienceDetails'
 
 interface ExperienceItemProps {
   year: string
@@ -82,21 +82,32 @@ export function ExperienceItem({
               : 'hover:bg-resume-primary/5'
           )}
         >
-          <div className="w-20 flex-shrink-0">
+          <div className="w-20 shrink-0">
             <span className="text-xs font-bold text-resume-primary">{year}</span>
           </div>
 
           <div className="flex-1 min-w-0 relative">
             {details && (
-              <motion.div
-                animate={{ rotate: expanded ? 180 : 0 }}
-                className="absolute top-0 right-0"
-              >
-                <ChevronDownIcon className="w-4 h-4 text-resume-text-pink" />
-              </motion.div>
+              <div className="absolute top-0 right-0 flex h-4 w-4 items-center justify-center">
+                {!expanded && !isModalOpen && (
+                  <motion.span
+                    aria-hidden="true"
+                    className="absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-rose-300/30 border-t-2 border-t-rose-400/70 bg-rose-100/20"
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 2.4, repeat: Infinity, ease: 'linear' }}
+                  />
+                )}
+                <motion.div
+                  className="relative z-10"
+                  animate={{ rotate: expanded ? 180 : 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <ChevronDownIcon className="w-4 h-4 text-resume-text-pink" />
+                </motion.div>
+              </div>
             )}
             <div className="flex items-center gap-2 flex-wrap pr-6 md:pr-0">
-              <h3 className="text-xs font-semibold text-resume-text">{company}</h3>
+              <h3 className="text-ml font-semibold text-resume-text">{company}</h3>
               {type && (
                 <span className="text-xs px-2 py-0.5 bg-resume-primary/10 text-resume-primary rounded">
                   {type}
@@ -104,7 +115,7 @@ export function ExperienceItem({
               )}
             </div>
             <p className="text-ms text-resume-text-secondary mt-0.5 font-extrabold">{role}</p>
-            <p className="text-sm text-resume-text-secondary/80 mt-1 line-clamp-3">{description}</p>
+            <p className="text-sm text-resume-text-secondary/80 mt-1 line-clamp-3">{renderBoldText(description)}</p>
 
             <div className="flex flex-wrap gap-1.5 mt-2">
               {techs.map((tech) => (
