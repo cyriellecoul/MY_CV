@@ -1,11 +1,10 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ChevronDownIcon } from '@/components/icons'
 import { useBreakpoints } from '@/lib/hooks/useBreakpoints'
 import { Modal } from '@/components/ui/Modal'
 import { cn } from '@/lib/utils'
 import { TechBadge } from './TechBadge'
-import { ExperienceDetailsContent } from './ExperienceDetails'
+import { ExperienceDetailsContent, renderBoldText } from './ExperienceDetails'
 
 interface ExperienceItemProps {
   year: string
@@ -76,7 +75,7 @@ export function ExperienceItem({
       >
         <div
           className={cn(
-            'flex items-start gap-4 py-3 rounded-lg px-3 -mx-3 transition-all duration-300',
+            'flex items-start gap-2 py-3 rounded-lg px-3 -mx-3 transition-all duration-300',
             isHighlighted
               ? 'border-2 border-resume-primary/30 bg-resume-primary/5 hover:border-resume-primary/50 hover:shadow-md'
               : 'hover:bg-resume-primary/5'
@@ -92,11 +91,11 @@ export function ExperienceItem({
                 animate={{ rotate: expanded ? 180 : 0 }}
                 className="absolute top-0 right-0"
               >
-                <ChevronDownIcon className="w-4 h-4 text-resume-text-pink" />
+              
               </motion.div>
             )}
             <div className="flex items-center gap-2 flex-wrap pr-6 md:pr-0">
-              <h3 className="text-xs font-semibold text-resume-text">{company}</h3>
+              <h3 className="text-ml font-semibold text-resume-text">{company}</h3>
               {type && (
                 <span className="text-xs px-2 py-0.5 bg-resume-primary/10 text-resume-primary rounded">
                   {type}
@@ -104,7 +103,7 @@ export function ExperienceItem({
               )}
             </div>
             <p className="text-ms text-resume-text-secondary mt-0.5 font-extrabold">{role}</p>
-            <p className="text-sm text-resume-text-secondary/80 mt-1 line-clamp-3">{description}</p>
+            <p className="text-sm text-resume-text-secondary/80 mt-1 line-clamp-3">{renderBoldText(description)}</p>
 
             <div className="flex flex-wrap gap-1.5 mt-2">
               {techs.map((tech) => (

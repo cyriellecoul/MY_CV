@@ -2,13 +2,15 @@ import { useState } from 'react'
 import { useTranslation } from '@/lib/i18n'
 import { resumeConfig } from '@/data/resume-config'
 import { ExperienceItem } from './ExperienceItem'
-import { ProjectItem } from './ProjectItem'
+
 import { EducationItem } from './EducationItem'
 
 export function MainContent() {
   const { resolve, resolveArray } = useTranslation()
-  const { personal, experiences, projects, education, labels } = resumeConfig
-  const [expandedExp, setExpandedExp] = useState<string | null>(null)
+  const { personal, experiences, education, labels } = resumeConfig
+  const [expandedExp, setExpandedExp] = useState<string | null>(
+  experiences[0]?.id ?? null
+);
 
   const toggleExp = (id: string) => {
     setExpandedExp(expandedExp === id ? null : id)
@@ -35,7 +37,7 @@ export function MainContent() {
         </p>
 
         {personal.titleSpecialized && (
-          <p className="text-ml text-resume-text-secondary tracking-widest mt-2 italic">
+          <p className="text-ml text-resume-text-secondary tracking-widest mt-2 italic whitespace-pre-line">
             <strong> {resolve(personal.titleSpecialized)} </strong>
           </p>
         )}
@@ -86,7 +88,7 @@ export function MainContent() {
       </div>
 
       {/* Education */}
-      <div className="mt-8">
+      <div className="mt-2">
         <h2 className="text-sm font-bold tracking-widest text-resume-text mb-4 pb-2 border-b border-resume-primary/20">
           {resolve(labels.sections.education)}
         </h2>
@@ -105,26 +107,7 @@ export function MainContent() {
       </div>
 
       {/* Projects */}
-      {projects && projects.length > 0 && labels.sections.projects && (
-        <div className="mt-8">
-          <h2 className="text-sm font-bold tracking-widest text-resume-text mb-4 pb-2 border-b border-resume-primary/20">
-            {resolve(labels.sections.projects)}
-          </h2>
-          <div className="space-y-1">
-            {projects.map((project) => (
-              <ProjectItem
-                key={project.id}
-                title={resolve(project.title)}
-                description={resolve(project.description)}
-                techs={project.techs}
-                url={project.url}
-                googlePlay={project.googlePlay}
-                appleStore={project.appleStore}
-              />
-            ))}
-          </div>
-        </div>
-      )}
+
     </div>
   )
 }

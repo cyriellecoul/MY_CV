@@ -15,26 +15,26 @@ export const resumeConfig: ResumeConfig = {
     name: 'Cyrielle Coulais',
     // Auto-detected: just drop your photo or profile image in public/images/ (any .jpg, .png, .webp)
     // You can also set a specific path here to override auto-detection:
-    photo: '/images/profile.png',
+    photo: '👩‍💻',
     photoBackEmoji: '👩‍💻', // Shown when clicking the photo (3D flip)
     title: {
-      en: 'Quality Assurance Analyst (QA)',
-      fr: 'Analyste en assurance qualité (QA)',
+      en: 'Android Software Developer',
+      fr: 'Développeuse Logiciel Android',
     },
     titleSpecialized: {
-      en: '+ 5 years of experience',
-      fr: '+ de 5 ans d’expérience',
+      en: '+ 5 years of experience\nin software development',
+      fr: '+ de 5 ans d’expérience\nen développement logiciel',
     },
     location: 'Montréal, Québec',
   },
 
   // ===== SEO (used in <head> meta tags) =====
   seo: {
-    title: 'Cyrielle C — Quality Assurance Analyst',
-    description: 'Interactive resume of Cyrielle C, Quality Assurance Analyst.',
+    title: 'Cyrielle C — Software Developer',
+    description: 'Interactive resume of Cyrielle C, Software Developer.',
   },
 
-  // ===== LANGUAGES =====
+  // ===== LANGUAGES ===== 
   languages: {
     default: 'fr',
     available: ['en', 'fr'],
@@ -81,6 +81,14 @@ export const resumeConfig: ResumeConfig = {
       title: { en: 'Tools & Tech Stack', fr: 'Outils & Tech Stack' },
       type: 'badges',
       items: [
+        { name: 'Kotlin' },
+        { name: 'Jetpack Compose' },
+        { name: 'Android Studio' },
+        { name: 'Java' },
+        { name: 'Git' },
+        { name: 'Code Review' },
+        { name: 'Pull Requests' },
+        { name: 'GitHub' },
         { name: 'Agile/Scrum' },
         { name: 'Jira' },
         { name: 'Confluence' },
@@ -94,31 +102,81 @@ export const resumeConfig: ResumeConfig = {
         { name: 'SQL' },
         { name: 'Figma' },
         { name: 'Bitbucket' },
-        { name: 'Java' },
         { name: 'Angular' },
-        { name: 'Android Studio' },
         { name: 'Xcode' },
-        { name: 'Code Review' },
-        { name: 'Pull Requests' },
         { name: 'SourceTree' },
         { name: 'Docker' },
-        { name: 'GitHub' },
         { name: 'Objective-C' },
         { name: 'HTML' },
         { name: 'CSS' },
         { name: 'React' },
-        { name: 'React Native' },
-        { name: 'Selenium WebDriver' },
+        { name: 'React Native' }
       ],
     },
   ],
 
   // ===== PROFESSIONAL EXPERIENCES =====
   experiences: [
-    {
+        {
       id: 'company-a',
+      company: { en: 'Cofomo - Consulting for ARTM', fr: 'Cofomo - Consultante pour l\'ARTM' },
+      role: { en: 'Android Developer', fr: 'Développeuse Android' },
+      type: { en: 'Montréal', fr: 'Montréal' },
+      period: { en: '06/2026 - 12/2026', fr: '06/2026 - 12/2026' },
+      description: {
+        en: 'Design, development, and testing of the latest **native Android version of Chrono**.',
+        fr: 'Conception, développement et tests de la dernière version **native Android de Chrono**.',
+      },
+      techs: [
+        'Développement Android',
+        'Conception d’interfaces mobiles',
+        'Analyse des besoins',
+        'Tests fonctionnels, automatisés et de régression',
+        'Résolution de problèmes',
+        'Documentation technique',
+        'Implication active',
+      ],
+      isHighlighted: true,
+      details: {
+        context1: {
+          en: '',
+          fr: '',
+        },
+        context2: {
+          en: '**Chrono** enables public transit users in the Greater Montreal area to **plan trips**, track bus arrivals **in real time**, and **top up** OPUS cards using their phones.',
+          fr: '**Chrono** permet aux usagers du **transport collectif** de la région métropolitaine de Montréal de **planifier leurs déplacements**, de suivre l’arrivée des autobus **en temps réel** et **de recharger** leur carte OPUS avec leur téléphone.',
+        },
+        tasks: {
+          'en': [
+            'Contributed to **mobile interface development**, keeping user journeys and public transit needs in view.',
+            'Worked collaboratively through technical decisions, explaining the **reasoning behind proposed solutions** to support shared understanding.',
+            'Helped maintain product quality through **functional, automated, and regression testing**, and investigated issues found during validation.',
+          ],
+          'fr': [
+            'Contribution au **développement d’interfaces mobiles**, en tenant compte des parcours des usagers et des besoins du transport collectif.',
+            'Collaboration autour des décisions techniques et **explication du raisonnement** derrière les solutions proposées afin de favoriser une compréhension commune.',
+            'Contribution à la qualité du produit par des **tests fonctionnels, automatisés et de régression**, ainsi que par l’analyse des problèmes relevés pendant la validation.',
+          ]
+        },
+        features: {
+          en: [
+
+          ],
+          fr: [
+
+
+          ],
+        },
+        env: {
+          en: '',
+          fr: '',
+        },
+      },
+    },
+    {
+      id: 'company-b',
       company: { en: 'mPhase', fr: 'mPhase' },
-      role: { en: 'QA Analyst & Software Developer', fr: 'Analyste QA & Développeuse logiciels' },
+      role: { en: 'Software Developer & QA Analyst', fr: 'Développeuse logiciels & Analyste QA' },
       type: { en: 'Montréal', fr: 'Montréal' },
       period: { en: '02/2021 - 10/2025', fr: '02/2021 - 10/2025' },
       description: {
@@ -148,18 +206,16 @@ export const resumeConfig: ResumeConfig = {
         },
         tasks: {
           'en': [
-            '**Design of Front-End/Mobile solutions** in Agile collaboration with multidisciplinary teams to define client needs and acceptance criteria.',
-            '**Digital product quality assurance**: --- Writing and defining **test plans** and tracking issues through ticket management tools **(Jira)** - with a strong ability to quickly learn **XRay** -. --- Designing and executing daily **functional, regression, and integration tests** during branch checkout and validation. --- Performing **manual and automated tests** on partial or complete features to identify **technical and/or security issues**. --- Assessing **risks** and proposing **solutions** to ensure optimal and reliable product quality. --- Integrating and testing **REST APIs (Node.js)** using **Postman** and **Ngrok** in collaboration with the Back-End team. --- Using **iOS and Android simulators** and conducting **cross-platform testing (responsive web and mobile)** to validate features across different environments in both real and simulated conditions. --- Creating **test datasets** through **MongoDB**, executing **SQL queries** for data validation, and verifying expected user story behavior. --- Participating in post-release testing through **TestFlight**, as well as **production deployments** and support during the **stabilization phase**.',
-            'Writing and maintaining detailed, accurate, and team-adapted **technical documentation** through **Confluence**.',
-            'Participating in **sprint planning** and **task estimation** to ensure better **priority management** and compliance with **deadlines**.',
-            'Regularly taking initiative to **present demos** to the team in order to ensure shared understanding and gather constructive feedback.',
+            'Designed **front-end and mobile solutions** with multidisciplinary teams, helping define client needs and acceptance criteria.',
+            'Participated in **code reviews** and **pull request validation** within an Agile/Scrum team.',
+            'Designed and executed **functional, regression, and integration tests**, and tested **REST APIs** with the back-end team.',
+            'Wrote **technical documentation** and presented **feature demos** to the team to share progress and gather feedback.',
           ],
           'fr': [
-            '**Conception de solutions Front-End/Mobile** en collaboration Agile avec des équipes multidisciplinaires pour définir les besoins clients et les critères d’acceptation.',
-            '**Assurance de la qualité des produits numériques** : --- Rédaction et définition de **plans de test** et suivi des anomalies via outils de gestion de tickets **(Jira)** - capacité d\'apprentissage rapide de XRay -. --- Conception et exécution quotidienne de **tests fonctionnels, de régression et d’intégration** lors du checkout des branches. --- Exécution de **tests manuels et automatisés** sur des fonctionnalités partielles ou complètes pour mettre en lumière les **enjeux techniques et/ou de sécurité**. --- Évaluation des **risques** et proposition de **solutions** pour assurer une qualité optimale et fiable des produits livrés. --- Intégration et tests d\'**API REST(Node.js) ** grâce à **Postman et Ngrok** en coordination avec l\'équipe Back-End. --- Utilisation de **simulateurs iOS et Android** et tests **multi-plateformes (web responsive, mobile)** pour valider les fonctionnalités sur différents environnements, en conditions réelles et reproduites. --- Utilisation de **Figma** en collaboration avec les équipes UI/UX pour **valider les interfaces** et assurer la cohérence de l’expérience utilisateur. --- Création de **jeux de tests** via **MongoDB**, exécution de **requêtes SQL** pour validation des données et vérification du comportement attendu des user stories. --- Participation aux tests post-release via **TestFlight**, ainsi qu’à la **mise en production** et support en **phase de stabilisation**.',
-            'Rédaction et maintien d’une **documentation technique** détaillée, précise et adaptée aux différentes équipes via **Confluence**.',
-            'Participation à la **planification des sprints** et à l\'**estimation des tâches** pour une meilleure gestion des **priorités** et respect des **délais**.',
-            'Prise d’initiative de manière régulière pour **faire des démos** auprès de l\'équipe afin d\'assurer une compréhension commune et recueillir des feedbacks constructifs.',
+            'Conception de **solutions front-end et mobiles** avec des équipes multidisciplinaires, de la définition des besoins clients aux critères d’acceptation.',
+            'Participation aux **revues de code** et à la validation des **pull requests** au sein d’une équipe Agile/Scrum.',
+            'Conception et exécution de **tests fonctionnels, de régression et d’intégration**, ainsi que de **tests d’API REST** avec l’équipe back-end.',
+            'Rédaction de **documentation technique** et **démos** à l’équipe dans le but de partager l’avancement des fonctionnalités et de recueillir les commentaires de l’équipe.',
           ]
         },
         features: {
@@ -178,7 +234,7 @@ export const resumeConfig: ResumeConfig = {
       },
     },
     {
-      id: 'company-b',
+      id: 'company-c',
       company: { en: 'Communauto', fr: 'Communauto' },
       role: { en: 'Road agent', fr: 'Agente de route' },
       type: { en: 'Montréal', fr: 'Montréal' },
@@ -195,18 +251,12 @@ export const resumeConfig: ResumeConfig = {
         },
         tasks: {
           en: [
-            'Maintain daily centralized tracking of actions with the logistics team via the internal application.',
-            'Conduct vehicle inspections (interior and exterior) to ensure proper functioning.',
-            'Ensure consistent workflow and optimal service quality.',
-            'Identify solutions to improve team performance.',
-            'Communicated regularly with the team to ensure efficient fleet management.',
+            'Coordinated daily activity tracking with the logistics team using the internal application.',
+            'Proposed solutions to improve team coordination and operations.',
           ],
           fr: [
-            'Établir un suivi quotidien et centralisé des actions avec l\'équipe logistique via l\'application interne.',
-            'Inspections des véhicules (intérieur et extérieur) pour assurer un bon fonctionnement.',
-            'Assurer une régularité de travail et une qualité de service optimal.',
-            'Identifier des solutions pour améliorer la performance de l’équipe.',
-            'Assurer une communication régulière avec l\'équipe pour assurer un bon suivi de la flotte automobile.',
+            'Coordination quotidienne du suivi des activités avec l’équipe logistique à l’aide de l’application interne.',
+            'Proposition de solutions pour améliorer la coordination et le fonctionnement de l’équipe.',
           ],
         },
         training: {
@@ -265,12 +315,6 @@ export const resumeConfig: ResumeConfig = {
   // ===== EDUCATION =====
   education: [
     {
-      school: { en: 'Udemy', fr: 'Udemy' },
-      degree: { en: 'Selenium Webdriver - Udemy Certificate', fr: 'Selenium Webdriver - Certificat Udemy' },
-      city: { en: 'Online', fr: 'En ligne' },
-      period: '03/2026 - 05/2026',
-    },
-    {
       school: { en: 'Intern training', fr: 'Formation interne' },
       degree: { en: 'AI for developers (Techno Compétences)', fr: 'IA pour développeurs (Techno Compétences)' },
       city: { en: 'Montreal, CA', fr: 'Montréal, CA' },
@@ -306,7 +350,7 @@ export const resumeConfig: ResumeConfig = {
     {
       title: { en: 'Sports', fr: 'Sports' },
       details: [
-        { en: 'Squash & Balle Molle', fr: 'Squash & Balle Molle' },
+        { en: 'Balle Molle,Squash & Handball', fr: 'Balle Molle, Squash & Handball' },
       ],
     },
 
