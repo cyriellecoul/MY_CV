@@ -88,7 +88,15 @@ export function ExperienceItem({
             <span className="text-xs font-bold text-resume-primary">{year}</span>
             {logo ? (
               <div className="flex items-center justify-center h-full py-10 mt-4">
-                <img src={logo} alt={company} className="h-20 opacity-80" />
+                <div className={cn(
+                  'rounded-lg flex items-center justify-center',
+                  logo?.includes('chrono') ? 'bg-white w-20 h-20' : ''
+                )}>
+                  <img src={logo} alt={company} className={cn(
+                    'opacity-80 rounded-lg',
+                    logo?.includes('chrono') ? 'h-16' : 'h-20'
+                  )} />
+                </div>
               </div>
             ) : (
               <span className="text-xs font-bold text-resume-primary"></span>

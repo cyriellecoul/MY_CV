@@ -179,6 +179,7 @@ export const resumeConfig: ResumeConfig = {
       role: { en: 'Software Developer & QA Analyst', fr: 'Développeuse logiciels & Analyste QA' },
       type: { en: 'Montréal', fr: 'Montréal' },
       period: { en: '02/2021 - 10/2025', fr: '02/2021 - 10/2025' },
+      logo: '/MY_CV/images/mtransport-logo.svg',
       description: {
         en: 'Product development, implementation, and testing of a web platform and its associated applications used by more than 10,000 users.',
         fr: 'Conception, développement et tests d’une plateforme web et de ses applications associées utilisées par plus de 10 000 utilisateurs·rices.',
@@ -231,6 +232,7 @@ export const resumeConfig: ResumeConfig = {
       role: { en: 'Road agent', fr: 'Agente de route' },
       type: { en: 'Montréal', fr: 'Montréal' },
       period: { en: '02/2018 - 09/2019', fr: '02/2018 - 09/2019' },
+      logo: '/MY_CV/images/commu-logo.svg',
       description: {
         en: 'Managed technical aspects of the vehicle fleet, including inspections, transfers to car wash or charging stations, and equipping vehicles with missing essentials.',
         fr: "Gestion technique de la flotte automobile : inspections, transferts vers les stations de lavage ou de recharge, ajout d'équipements de base manquants...",
