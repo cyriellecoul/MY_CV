@@ -39,6 +39,7 @@ export interface Experience {
   role: LocalizedString
   type?: LocalizedString
   period: LocalizedString
+  logo?: string
   description: LocalizedString
   techs: (TechName | (string & {}))[]
   isHighlighted?: boolean

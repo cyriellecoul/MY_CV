@@ -61,6 +61,7 @@ export function MainContent() {
               techs={exp.techs}
               expanded={expandedExp === exp.id}
               onToggle={() => toggleExp(exp.id)}
+              logo={exp.logo}
               details={
                 exp.details
                   ? {

@@ -107,7 +107,7 @@ const TECH_REGISTRY = {
   'Développement Android': { color: '#3DDC84' },
   "Conception d'interfaces mobiles": { color: '#FF006E' },
   'Implication active': { color: '#00D4FF' },
-  'Documentation technique': { color: '#FF9E00', lightBackground: '#FFF3E0' },
+  'Documentation technique': { color: '#A78BFA', lightBackground: '#F3E8FF' },
   'Tests fonctionnels et automatisés': { color: '#3A86FF' },
   'Diagnostic & Résolution de problèmes': { color: '#FFBE0B' },
   'Résolution de problèmes': { color: '#FFBE0B' },

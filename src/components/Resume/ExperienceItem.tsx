@@ -16,6 +16,7 @@ interface ExperienceItemProps {
   techs: string[]
   expanded: boolean
   onToggle: () => void
+  logo?: string
   details?: {
     context1: string
     context2?: string
@@ -45,6 +46,7 @@ export function ExperienceItem({
   techs,
   expanded,
   onToggle,
+  logo,
   details,
   subItem,
   labels,
@@ -82,8 +84,15 @@ export function ExperienceItem({
               : 'hover:bg-resume-primary/5'
           )}
         >
-          <div className="w-20 shrink-0">
+          <div className="w-24 shrink-0 flex flex-col items-center">
             <span className="text-xs font-bold text-resume-primary">{year}</span>
+            {logo ? (
+              <div className="flex items-center justify-center h-full py-10 mt-4">
+                <img src={logo} alt={company} className="h-20 opacity-80" />
+              </div>
+            ) : (
+              <span className="text-xs font-bold text-resume-primary"></span>
+            )}
           </div>
 
           <div className="flex-1 min-w-0 relative">
@@ -133,63 +142,67 @@ export function ExperienceItem({
         </div>
       </button>
 
-      {isDesktop && details && (
-        <AnimatePresence>
-          {expanded && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              className="overflow-hidden"
-            >
-              <div className="ml-0 mt-2 mb-4 p-4 bg-resume-bg rounded-lg border border-resume-primary/20">
-                <ExperienceDetailsContent
-                  context1={details.context1}
-                  context2={details.context2}
-                  tasks={details.tasks}
-                  features={details.features}
-                  training={details.training}
-                  env={details.env}
-                  labels={labels}
-                  variant="inline"
-                />
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      )}
+      {
+        isDesktop && details && (
+          <AnimatePresence>
+            {expanded && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                className="overflow-hidden"
+              >
+                <div className="ml-0 mt-2 mb-4 p-4 bg-resume-bg rounded-lg border border-resume-primary/20">
+                  <ExperienceDetailsContent
+                    context1={details.context1}
+                    context2={details.context2}
+                    tasks={details.tasks}
+                    features={details.features}
+                    training={details.training}
+                    env={details.env}
+                    labels={labels}
+                    variant="inline"
+                  />
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        )
+      }
 
-      {details && (
-        <Modal
-          isOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
-          header={
-            <div>
-              <h2 className="font-semibold text-lg text-resume-text">{company}</h2>
-              <p className="text-sm text-resume-primary">{role}</p>
-              <p className="text-xs text-resume-text-secondary mt-1">{year}</p>
-            </div>
-          }
-        >
-          <ExperienceDetailsContent
-            context1={details.context1}
-            context2={details.context2}
-            tasks={details.tasks}
-            training={details.training}
-            env={details.env}
-            techs={techs}
-            description={description}
-            labels={labels}
-            variant="modal"
-          />
-          {subItem && (
-            <div className="pt-3 mt-3 border-t border-resume-primary/20">
-              <p className="text-sm font-medium text-resume-text mb-1">{subItem.title}</p>
-              <p className="text-xl text-resume-text-secondary">{subItem.description}</p>
-            </div>
-          )}
-        </Modal>
-      )}
-    </motion.div>
+      {
+        details && (
+          <Modal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            header={
+              <div>
+                <h2 className="font-semibold text-lg text-resume-text">{company}</h2>
+                <p className="text-sm text-resume-primary">{role}</p>
+                <p className="text-xs text-resume-text-secondary mt-1">{year}</p>
+              </div>
+            }
+          >
+            <ExperienceDetailsContent
+              context1={details.context1}
+              context2={details.context2}
+              tasks={details.tasks}
+              training={details.training}
+              env={details.env}
+              techs={techs}
+              description={description}
+              labels={labels}
+              variant="modal"
+            />
+            {subItem && (
+              <div className="pt-3 mt-3 border-t border-resume-primary/20">
+                <p className="text-sm font-medium text-resume-text mb-1">{subItem.title}</p>
+                <p className="text-xl text-resume-text-secondary">{subItem.description}</p>
+              </div>
+            )}
+          </Modal>
+        )
+      }
+    </motion.div >
   )
 }

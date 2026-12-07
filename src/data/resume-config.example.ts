@@ -121,6 +121,7 @@ export const resumeConfig: ResumeConfig = {
       role: { en: 'Android Developer', fr: 'Développeuse Android' },
       type: { en: 'Montréal', fr: 'Montréal' },
       period: { en: '06/2026 - 12/2026', fr: '06/2026 - 12/2026' },
+      logo: 'images/logo-chrono.svg',
       description: {
         en: 'Design, development, and testing of the latest native Android version of **Chrono**.',
         fr: 'Conception, développement et tests de la dernière version native Android de **Chrono**.',
@@ -336,7 +337,7 @@ export const resumeConfig: ResumeConfig = {
   // ===== EDUCATION =====
   education: [
     {
-      school: { en: 'Intern trainings', fr: 'Formations interne' },
+      school: { en: 'Intern trainings', fr: 'Formations internes' },
       degree: {
         en: '• AI for developers\n• OWASP application security best practices\n• Enterprise data security (Techno Compétences)',
         fr: '• IA pour les développeur·euse·s\n• Bonnes pratiques OWASP en sécurité applicative\n• Sécurité des données en entreprise',
