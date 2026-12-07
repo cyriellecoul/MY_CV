@@ -31,7 +31,7 @@ export function renderBoldText(text: string) {
 
 export function ExperienceDetailsContent({
   context1,
-  context2, 
+  context2,
   tasks,
   features,
   training,

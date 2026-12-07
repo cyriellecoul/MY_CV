@@ -8,7 +8,10 @@ import { EducationItem } from './EducationItem'
 export function MainContent() {
   const { resolve, resolveArray } = useTranslation()
   const { personal, experiences, projects, education, labels } = resumeConfig
-  const [expandedExp, setExpandedExp] = useState<string | null>(null)
+  const [expandedExp, setExpandedExp] = useState<string | null>(() => {
+    const detailsOpenExp = experiences.find((exp) => exp.detailsOpen)
+    return detailsOpenExp ? detailsOpenExp.id : null
+  })
 
   const toggleExp = (id: string) => {
     setExpandedExp(expandedExp === id ? null : id)

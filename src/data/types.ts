@@ -42,6 +42,7 @@ export interface Experience {
   description: LocalizedString
   techs: (TechName | (string & {}))[]
   isHighlighted?: boolean
+  detailsOpen?: boolean
   subItem?: {
     title: LocalizedString
     description: LocalizedString

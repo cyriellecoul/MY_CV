@@ -88,17 +88,17 @@ export function ExperienceItem({
 
           <div className="flex-1 min-w-0 relative">
             {details && (
-              <div className="absolute top-0 right-0 flex h-4 w-4 items-center justify-center">
-                {!expanded && !isModalOpen && (
-                  <motion.span
-                    aria-hidden="true"
-                    className="absolute left-1/2 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border border-rose-300/30 border-t-2 border-t-rose-400/70 bg-rose-100/20"
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 2.4, repeat: Infinity, ease: 'linear' }}
-                  />
-                )}
+              <div className="absolute top-0 right-0 w-5 h-5 flex items-center justify-center">
+                {/* Animated spinning ring background */}
                 <motion.div
-                  className="relative z-10"
+                  initial={false}
+                  animate={expanded ? { rotate: 0, opacity: 0 } : { rotate: 360, opacity: 1 }}
+                  transition={expanded ? { duration: 0.2 } : { duration: 2, repeat: Infinity, ease: 'linear' }}
+                  className="absolute inset-0 rounded-full border-2 border-transparent border-t-resume-text-pink/40 border-r-resume-text-pink/40"
+                />
+                {/* Chevron icon */}
+                <motion.div
+                  initial={false}
                   animate={{ rotate: expanded ? 180 : 0 }}
                   transition={{ duration: 0.2 }}
                 >
@@ -107,14 +107,14 @@ export function ExperienceItem({
               </div>
             )}
             <div className="flex items-center gap-2 flex-wrap pr-6 md:pr-0">
-              <h3 className="text-ml font-semibold text-resume-text">{company}</h3>
+              <h3 className="text-ml font-bold text-resume-text-secondary">{company}</h3>
               {type && (
                 <span className="text-xs px-2 py-0.5 bg-resume-primary/10 text-resume-primary rounded">
                   {type}
                 </span>
               )}
             </div>
-            <p className="text-ms text-resume-text-secondary mt-0.5 font-extrabold">{role}</p>
+            <p className="text-ms text-resume-text mt-0.5 font-extrabold">{role}</p>
             <p className="text-sm text-resume-text-secondary/80 mt-1 line-clamp-3">{renderBoldText(description)}</p>
 
             <div className="flex flex-wrap gap-1.5 mt-2">

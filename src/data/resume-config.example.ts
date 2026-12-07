@@ -1,4 +1,4 @@
-import type { ResumeConfig } from './types'
+import type { ResumeConfig } from './types';
 
 /**
  * This is an example configuration file.
@@ -18,20 +18,20 @@ export const resumeConfig: ResumeConfig = {
     photo: '/images/profile.png',
     photoBackEmoji: '👩‍💻', // Shown when clicking the photo (3D flip)
     title: {
-      en: 'Quality Assurance Analyst (QA)',
-      fr: 'Analyste en assurance qualité (QA)',
+      en: 'Android Software Developer',
+      fr: 'Développeuse Logiciel Android',
     },
     titleSpecialized: {
-      en: '+ 5 years of experience',
-      fr: '+ de 5 ans d’expérience',
+      en: '+ 5 years of experience in software development',
+      fr: '+ de 5 ans d’expérience en développement logiciel',
     },
     location: 'Montréal, Québec',
   },
 
   // ===== SEO (used in <head> meta tags) =====
   seo: {
-    title: 'Cyrielle C — Quality Assurance Analyst',
-    description: 'Interactive resume of Cyrielle C, Quality Assurance Analyst.',
+    title: 'Cyrielle C — Software Developer',
+    description: 'Interactive resume of Cyrielle C, Software Developer.',
   },
 
   // ===== LANGUAGES =====
@@ -53,7 +53,6 @@ export const resumeConfig: ResumeConfig = {
     { type: 'linkedin', label: 'Cyrielle C', href: 'https://www.linkedin.com/in/cyrielle-c/' },
 
     { type: 'location', label: 'Montréal, Québec' },
-
   ],
 
   // ===== SKILLS =====
@@ -81,34 +80,35 @@ export const resumeConfig: ResumeConfig = {
       title: { en: 'Tools & Tech Stack', fr: 'Outils & Tech Stack' },
       type: 'badges',
       items: [
+        { name: 'Kotlin' },
+        { name: 'Jetpack Compose' },
+        { name: 'Android Studio' },
+        { name: 'Java' },
+        { name: 'Git' },
+        { name: 'Code Review' },
+        { name: 'Pull Requests' },
+        { name: 'GitHub' },
         { name: 'Agile/Scrum' },
         { name: 'Jira' },
         { name: 'Confluence' },
         { name: 'Postman' },
         { name: 'REST APIs' },
         { name: 'Ngrok' },
-        { name: 'Git' },
         { name: 'MongoDB' },
         { name: 'JavaScript' },
         { name: 'Node.js' },
         { name: 'SQL' },
         { name: 'Figma' },
         { name: 'Bitbucket' },
-        { name: 'Java' },
         { name: 'Angular' },
-        { name: 'Android Studio' },
         { name: 'Xcode' },
-        { name: 'Code Review' },
-        { name: 'Pull Requests' },
         { name: 'SourceTree' },
         { name: 'Docker' },
-        { name: 'GitHub' },
         { name: 'Objective-C' },
         { name: 'HTML' },
         { name: 'CSS' },
         { name: 'React' },
         { name: 'React Native' },
-        { name: 'Selenium WebDriver' },
       ],
     },
   ],
@@ -117,59 +117,54 @@ export const resumeConfig: ResumeConfig = {
   experiences: [
     {
       id: 'company-a',
-      company: { en: 'mPhase', fr: 'mPhase' },
-      role: { en: 'QA Analyst & Software Developer', fr: 'Analyste QA & Développeuse logiciels' },
+      company: { en: 'Cofomo - Consulting for ARTM', fr: "Cofomo - Consultante pour l'ARTM" },
+      role: { en: 'Android Developer', fr: 'Développeuse Android' },
       type: { en: 'Montréal', fr: 'Montréal' },
-      period: { en: '02/2021 - 10/2025', fr: '02/2021 - 10/2025' },
+      period: { en: '06/2026 - 12/2026', fr: '06/2026 - 12/2026' },
       description: {
-        en: 'Product development, implementation, and testing of a web platform and its associated applications used by more than 10,000 users.',
-        fr: 'Conception, développement et tests d’une plateforme web et de ses applications associées utilisées par plus de 10 000 utilisateurs·rices.',
+        en: 'Design, development, and testing of the latest native Android version of **Chrono**.',
+        fr: 'Conception, développement et tests de la dernière version native Android de **Chrono**.',
       },
       techs: [
+        'Développement Android',
+        'Implication active',
         'Analyse des besoins',
-        'Rédaction de documentation',
+        'Diagnostic & Résolution de problèmes',
+        'Tests fonctionnels et automatisés',
+        'Documentation technique',
+        'Autonomie',
         'Gestion des risques',
-        'Esprit d’analyse',
-        'Rigueur', 'Autonomie',
-        'Tests fonctionnels, automatisés et de régression',
-        'Résolution de problèmes',
-        'Suivi de projets',
-
-        'Souci du détail'
-      ], isHighlighted: true,
+      ],
+      isHighlighted: true,
+      detailsOpen: true,
       details: {
         context1: {
           en: '',
           fr: '',
         },
         context2: {
-          en: 'At mPhase, I worked within a team of 10 developers in an Agile/Scrum environment with time-boxed sprints, utilizing a CI/CD pipeline (GitHub Actions, Sentry), and conducting code reviews and branch checkouts for every pull request.',
-          fr: 'À mPhase, j\'ai travaillé avec une équipe de 10 développeur·euse·s appliquant la méthodologie Agile/Scrum basée sur des sprints d\'une durée définie, pipeline CI/CD avec GitHub Actions et Sentry, code review et checkout sur chaque PR.',
+          en: '**Chrono** enables public transit users in the Greater Montreal area to plan trips, track bus arrivals in real time, and top up OPUS cards using their phones.',
+          fr: "**Chrono** permet aux usagers du transport collectif de la région métropolitaine de Montréal de planifier leurs déplacements, de suivre l'arrivée des autobus en temps réel et de recharger leur carte OPUS avec leur téléphone.",
         },
         tasks: {
-          'en': [
-            '**Design of Front-End/Mobile solutions** in Agile collaboration with multidisciplinary teams to define client needs and acceptance criteria.',
-            '**Digital product quality assurance**: --- Writing and defining **test plans** and tracking issues through ticket management tools **(Jira)** - with a strong ability to quickly learn **XRay** -. --- Designing and executing daily **functional, regression, and integration tests** during branch checkout and validation. --- Performing **manual and automated tests** on partial or complete features to identify **technical and/or security issues**. --- Assessing **risks** and proposing **solutions** to ensure optimal and reliable product quality. --- Integrating and testing **REST APIs (Node.js)** using **Postman** and **Ngrok** in collaboration with the Back-End team. --- Using **iOS and Android simulators** and conducting **cross-platform testing (responsive web and mobile)** to validate features across different environments in both real and simulated conditions. --- Creating **test datasets** through **MongoDB**, executing **SQL queries** for data validation, and verifying expected user story behavior. --- Participating in post-release testing through **TestFlight**, as well as **production deployments** and support during the **stabilization phase**.',
-            'Writing and maintaining detailed, accurate, and team-adapted **technical documentation** through **Confluence**.',
-            'Participating in **sprint planning** and **task estimation** to ensure better **priority management** and compliance with **deadlines**.',
-            'Regularly taking initiative to **present demos** to the team in order to ensure shared understanding and gather constructive feedback.',
-          ],
-          'fr': [
-            '**Conception de solutions Front-End/Mobile** en collaboration Agile avec des équipes multidisciplinaires pour définir les besoins clients et les critères d’acceptation.',
-            '**Assurance de la qualité des produits numériques** : --- Rédaction et définition de **plans de test** et suivi des anomalies via outils de gestion de tickets **(Jira)** - capacité d\'apprentissage rapide de XRay -. --- Conception et exécution quotidienne de **tests fonctionnels, de régression et d’intégration** lors du checkout des branches. --- Exécution de **tests manuels et automatisés** sur des fonctionnalités partielles ou complètes pour mettre en lumière les **enjeux techniques et/ou de sécurité**. --- Évaluation des **risques** et proposition de **solutions** pour assurer une qualité optimale et fiable des produits livrés. --- Intégration et tests d\'**API REST(Node.js) ** grâce à **Postman et Ngrok** en coordination avec l\'équipe Back-End. --- Utilisation de **simulateurs iOS et Android** et tests **multi-plateformes (web responsive, mobile)** pour valider les fonctionnalités sur différents environnements, en conditions réelles et reproduites. --- Utilisation de **Figma** en collaboration avec les équipes UI/UX pour **valider les interfaces** et assurer la cohérence de l’expérience utilisateur. --- Création de **jeux de tests** via **MongoDB**, exécution de **requêtes SQL** pour validation des données et vérification du comportement attendu des user stories. --- Participation aux tests post-release via **TestFlight**, ainsi qu’à la **mise en production** et support en **phase de stabilisation**.',
-            'Rédaction et maintien d’une **documentation technique** détaillée, précise et adaptée aux différentes équipes via **Confluence**.',
-            'Participation à la **planification des sprints** et à l\'**estimation des tâches** pour une meilleure gestion des **priorités** et respect des **délais**.',
-            'Prise d’initiative de manière régulière pour **faire des démos** auprès de l\'équipe afin d\'assurer une compréhension commune et recueillir des feedbacks constructifs.',
-          ]
-        },
-        features: {
           en: [
-
+            '**Design, develop, and maintain** the application to deliver an optimal user experience.',
+            'Implement **quality, optimized code** while respecting **development best practices** and keeping up with the evolution of languages, technologies, and standards.',
+            '**Ensure production environment stability**, **remain attentive to** user needs and challenges, and quickly resolve failures.',
+            'Collaborate with **cross-functional teams** (product, design, QA, backend) and **demonstrate** the latest features developed.',
+            '**Participate in code reviews**, contribute to documentation improvement, and support **knowledge transfer**.',
           ],
           fr: [
-
-
+            "**Concevoir, développer et maintenir** l'application pour offrir une expérience utilisateur optimale.",
+            "Implémenter du **code de qualité**, optimisé et facile à maintenir, en respectant les **bonnes pratiques de développement** et en suivant l'évolution des langages, technologies et standards.",
+            "**Assurer la stabilité** des environnements de production, **être à l'écoute** des besoins et des enjeux rencontrés par les utilisateurs·ices, et intervenir rapidement pour résoudre les problèmes.",
+            'Collaborer avec les **équipes multidisciplinaires** (produit, design, QA, backend) et faire des démos des dernières fonctionnalités développées.',
+            "**Participer aux revues de code**, à l\'amélioration de la documentation et au transfert de connaissances.",
           ],
+        },
+        features: {
+          en: [],
+          fr: [],
         },
         env: {
           en: '',
@@ -179,41 +174,49 @@ export const resumeConfig: ResumeConfig = {
     },
     {
       id: 'company-b',
-      company: { en: 'Communauto', fr: 'Communauto' },
-      role: { en: 'Road agent', fr: 'Agente de route' },
+      company: { en: 'mPhase', fr: 'mPhase' },
+      role: { en: 'Software Developer & QA Analyst', fr: 'Développeuse logiciels & Analyste QA' },
       type: { en: 'Montréal', fr: 'Montréal' },
-      period: { en: '02/2018 - 09/2019', fr: '02/2018 - 09/2019' },
+      period: { en: '02/2021 - 10/2025', fr: '02/2021 - 10/2025' },
       description: {
-        en: 'Managed technical aspects of the vehicle fleet, including inspections, transfers to car wash or charging stations, and equipping vehicles with missing essentials.',
-        fr: 'Gestion technique de la flotte automobile : inspections, transferts vers les stations de lavage ou de recharge, ajout d\'équipements de base manquants...',
+        en: 'Product development, implementation, and testing of a web platform and its associated applications used by more than 10,000 users.',
+        fr: 'Conception, développement et tests d’une plateforme web et de ses applications associées utilisées par plus de 10 000 utilisateurs·rices.',
       },
-      techs: ['Travail d\'équipe', 'Adaptabilité/Flexibilité', 'Suivi de projets', 'Autonomie', 'Rigueur', 'Résolution de problèmes',],
+      techs: [
+        "Esprit d'analyse",
+        'Analyse des besoins',
+        'Rédaction de documentation',
+        'Rigueur',
+        'Suivi de projets',
+        'Souci du détail',
+      ],
+      isHighlighted: true,
       details: {
         context1: {
-          en: 'Leading car-sharing company in Canada, operating over 4,500 self-service vehicles in 6 cities."',
-          fr: 'Leader de l’autopartage au Canada avec plus de 4500 véhicules en libre-service dans 6 villes.',
+          en: '',
+          fr: '',
+        },
+        context2: {
+          en: 'At mPhase, I worked within a team of 10 developers in an Agile/Scrum environment with time-boxed sprints, utilizing a CI/CD pipeline (GitHub Actions, Sentry), and conducting code reviews and branch checkouts for every pull request.',
+          fr: "À mPhase, j'ai travaillé avec une équipe de 10 développeur·euse·s appliquant la méthodologie Agile/Scrum basée sur des sprints d'une durée définie, pipeline CI/CD avec GitHub Actions et Sentry, code review et checkout sur chaque PR.",
         },
         tasks: {
           en: [
-            'Maintain daily centralized tracking of actions with the logistics team via the internal application.',
-            'Conduct vehicle inspections (interior and exterior) to ensure proper functioning.',
-            'Ensure consistent workflow and optimal service quality.',
-            'Identify solutions to improve team performance.',
-            'Communicated regularly with the team to ensure efficient fleet management.',
+            'Designed **front-end and mobile solutions** with multidisciplinary teams, helping define client needs and acceptance criteria.',
+            'Participated in **code reviews** and **pull request validation** within an Agile/Scrum team.',
+            'Designed and executed **functional, regression, and integration tests**, and tested **REST APIs** with the back-end team.',
+            'Wrote **technical documentation** and presented **feature demos** to the team to share progress and gather feedback.',
           ],
           fr: [
-            'Établir un suivi quotidien et centralisé des actions avec l\'équipe logistique via l\'application interne.',
-            'Inspections des véhicules (intérieur et extérieur) pour assurer un bon fonctionnement.',
-            'Assurer une régularité de travail et une qualité de service optimal.',
-            'Identifier des solutions pour améliorer la performance de l’équipe.',
-            'Assurer une communication régulière avec l\'équipe pour assurer un bon suivi de la flotte automobile.',
+            'Conception de **solutions front-end et mobiles** avec des équipes multidisciplinaires, de la définition des besoins clients aux critères d’acceptation.',
+            'Participation aux **revues de code** et à la validation des **pull requests** au sein d’une équipe Agile/Scrum.',
+            'Conception et exécution de **tests fonctionnels, de régression et d’intégration**, ainsi que de **tests d’API REST** avec l’équipe back-end.',
+            'Rédaction de **documentation technique** et **démos** à l’équipe dans le but de partager l’avancement des fonctionnalités et de recueillir les commentaires de l’équipe.',
           ],
         },
-        training: {
-          en: [
-          ],
-          fr: [
-          ],
+        features: {
+          en: [],
+          fr: [],
         },
         env: {
           en: '',
@@ -221,11 +224,69 @@ export const resumeConfig: ResumeConfig = {
         },
       },
     },
-
+    {
+      id: 'company-c',
+      company: { en: 'Communauto', fr: 'Communauto' },
+      role: { en: 'Road agent', fr: 'Agente de route' },
+      type: { en: 'Montréal', fr: 'Montréal' },
+      period: { en: '02/2018 - 09/2019', fr: '02/2018 - 09/2019' },
+      description: {
+        en: 'Managed technical aspects of the vehicle fleet, including inspections, transfers to car wash or charging stations, and equipping vehicles with missing essentials.',
+        fr: "Gestion technique de la flotte automobile : inspections, transferts vers les stations de lavage ou de recharge, ajout d'équipements de base manquants...",
+      },
+      techs: [
+        "Travail d'équipe",
+        'Adaptabilité/Flexibilité',
+        'Suivi de projets',
+        'Autonomie',
+        'Rigueur',
+        'Résolution de problèmes',
+      ],
+      isHighlighted: true,
+      details: {
+        context1: {
+          en: 'Leading car-sharing company in Canada, operating over 4,500 self-service vehicles in 6 cities."',
+          fr: 'Leader de l’autopartage au Canada avec plus de 4500 véhicules en libre-service dans 6 villes.',
+        },
+        tasks: {
+          en: [
+            'Coordinated daily activity tracking with the logistics team using the internal application.',
+            'Proposed solutions to improve team coordination and operations.',
+          ],
+          fr: [
+            'Coordination quotidienne du suivi des activités avec l’équipe logistique à l’aide de l’application interne.',
+            'Proposition de solutions pour améliorer la coordination et le fonctionnement de l’équipe.',
+          ],
+        },
+        training: {
+          en: [],
+          fr: [],
+        },
+        env: {
+          en: '',
+          fr: '',
+        },
+      },
+    },
   ],
 
   // ===== PROJECTS (optional) =====
   projects: [
+    {
+      id: 'project-chrono',
+      title: {
+        en: 'Chrono - Public Transit App',
+        fr: 'Chrono - Application de transport collectif',
+      },
+      description: {
+        en: 'Native Android app for Greater Montreal transit users to plan trips, track bus arrivals in real time, and reload OPUS cards by phone.',
+        fr: 'Application Android native permettant aux usagers du transport collectif de la région métropolitaine de Montréal de planifier leurs déplacements, suivre l’arrivée des autobus en temps réel et recharger leur carte OPUS avec leur téléphone.',
+      },
+      techs: ['Kotlin', 'Jetpack Compose', 'Android Studio'],
+      url: 'https://www.artm.quebec/',
+      googlePlay:
+        'https://play.google.com/store/apps/details?id=quebec.artm.chrono&hl=fr_CA&utm_source=swm&utm_medium=header&utm_campaign=click',
+    },
     {
       id: 'project-a',
       title: { en: 'mTransport - Driver Application', fr: 'mTransport - Application Conducteur' },
@@ -235,19 +296,29 @@ export const resumeConfig: ResumeConfig = {
       },
       techs: ['Java', 'Android Studio', 'Objective-C', 'Xcode', 'Node.js', 'REST APIs'],
       url: 'https://www.mtransport.ca/',
-      googlePlay: 'https://play.google.com/store/apps/details?id=ca.mphase.mtransport_driver&pcampaignid=web_share&pli=1',
+      googlePlay:
+        'https://play.google.com/store/apps/details?id=ca.mphase.mtransport_driver&pcampaignid=web_share&pli=1',
       appleStore: 'https://apps.apple.com/ca/app/mtransport-driver/id1273216576',
     },
     {
       id: 'project-b',
       title: { en: 'mTransport - Parent Application', fr: 'mTransport - Application Parent' },
       description: {
-        en: 'Initially developed natively and then recently using React Native, this application allows parents to track their children\'s journeys, receive real-time notifications, and access information on routes and schedules.',
-        fr: 'Développée à la base en native puis récemment en React Native, cette application permet aux parents de suivre les trajets de leurs enfants, de recevoir des notifications en temps réel et d\'accéder à des informations sur les itinéraires et les horaires.',
+        en: "Initially developed natively and then recently using React Native, this application allows parents to track their children's journeys, receive real-time notifications, and access information on routes and schedules.",
+        fr: "Développée à la base en native puis récemment en React Native, cette application permet aux parents de suivre les trajets de leurs enfants, de recevoir des notifications en temps réel et d'accéder à des informations sur les itinéraires et les horaires.",
       },
-      techs: ['React Native', 'Java', 'Android Studio', 'Objective-C', 'Xcode', 'Node.js', 'REST APIs'],
+      techs: [
+        'React Native',
+        'Java',
+        'Android Studio',
+        'Objective-C',
+        'Xcode',
+        'Node.js',
+        'REST APIs',
+      ],
       url: 'https://www.mtransport.ca/fr/avantages',
-      googlePlay: 'https://play.google.com/store/apps/details?id=ca.mphase.mtransport&pcampaignid=web_share',
+      googlePlay:
+        'https://play.google.com/store/apps/details?id=ca.mphase.mtransport&pcampaignid=web_share',
       appleStore: 'https://apps.apple.com/ca/app/mtransport-parent/id1152483902',
     },
     {
@@ -265,20 +336,20 @@ export const resumeConfig: ResumeConfig = {
   // ===== EDUCATION =====
   education: [
     {
-      school: { en: 'Udemy', fr: 'Udemy' },
-      degree: { en: 'Selenium Webdriver - Udemy Certificate', fr: 'Selenium Webdriver - Certificat Udemy' },
-      city: { en: 'Online', fr: 'En ligne' },
-      period: '03/2026 - 05/2026',
-    },
-    {
-      school: { en: 'Intern training', fr: 'Formation interne' },
-      degree: { en: 'AI for developers (Techno Compétences)', fr: 'IA pour développeurs (Techno Compétences)' },
+      school: { en: 'Intern trainings', fr: 'Formations interne' },
+      degree: {
+        en: '• AI for developers\n• OWASP application security best practices\n• Enterprise data security (Techno Compétences)',
+        fr: '• IA pour les développeur·euse·s\n• Bonnes pratiques OWASP en sécurité applicative\n• Sécurité des données en entreprise',
+      },
       city: { en: 'Montreal, CA', fr: 'Montréal, CA' },
-      period: '03/2025 - 03/2025',
+      period: '03/2025 - 12/2026',
     },
     {
       school: { en: 'Collège Ahuntsic', fr: 'Collège Ahuntsic' },
-      degree: { en: 'AEC in Mobile Application Development', fr: 'AEC - Développement d\'applications mobiles' },
+      degree: {
+        en: 'AEC in Mobile Application Development',
+        fr: "AEC - Développement d'applications mobiles",
+      },
       city: { en: 'Montreal, CA', fr: 'Montréal, CA' },
       period: '2020 - 2021',
     },
@@ -295,22 +366,25 @@ export const resumeConfig: ResumeConfig = {
     {
       title: { en: 'A favorite subject?', fr: 'Un sujet de prédilection ?' },
       details: [
-        { en: 'The city of Montreal and which means of transport to choose to go from point A to B optimally.', fr: 'La ville de Montréal et les moyens de transport à choisir pour se déplacer de A à B de manière optimale.' },
+        {
+          en: 'The city of Montreal and which means of transport to choose to go from point A to B optimally.',
+          fr: 'La ville de Montréal et les moyens de transport à choisir pour se déplacer de A à B de manière optimale.',
+        },
       ],
     },
     {
-      title: { en: 'Arts', fr: 'Arts' }, details: [
-        { en: 'In all its forms: exhibitions, museums, circus, music, theater, etc.)', fr: 'Sous toutes ses formes : expositions, musées, cirque, musique, théâtre, etc.)' },
+      title: { en: 'Arts', fr: 'Arts' },
+      details: [
+        {
+          en: 'In all its forms: exhibitions, museums, circus, music, theater, etc.)',
+          fr: 'Sous toutes ses formes : expositions, musées, cirque, musique, théâtre, etc.)',
+        },
       ],
     },
     {
       title: { en: 'Sports', fr: 'Sports' },
-      details: [
-        { en: 'Squash & Balle Molle', fr: 'Squash & Balle Molle' },
-      ],
+      details: [{ en: 'Balle Molle, Squash & Handball', fr: 'Balle Molle, Squash & Handball' }],
     },
-
-
   ],
 
   // ===== PDF (optional) =====
@@ -334,7 +408,7 @@ export const resumeConfig: ResumeConfig = {
       skills: { en: 'SKILLS', fr: 'COMPÉTENCES' },
       experience: { en: 'PROFESSIONAL EXPERIENCE', fr: 'EXPÉRIENCES PROFESSIONNELLES' },
       education: { en: 'EDUCATION', fr: 'FORMATION' },
-      projects: { en: 'PROJECTS', fr: 'PROJETS' },
+      projects: { en: 'SOFTWARE PROJECTS', fr: 'PROJETS LOGICIELS' },
       hobbies: { en: 'HOBBIES', fr: 'LOISIRS' },
     },
     experience: {
@@ -351,4 +425,4 @@ export const resumeConfig: ResumeConfig = {
       downloadPdf: { en: 'Download PDF', fr: 'Télécharger le PDF' },
     },
   },
-}
+};
