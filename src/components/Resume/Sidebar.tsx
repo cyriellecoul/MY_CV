@@ -1,13 +1,11 @@
 import { useTranslation } from '@/lib/i18n'
 import { resumeConfig } from '@/data/resume-config'
-import { assetUrl } from '@/lib/utils'
-import { detectedAssets } from 'virtual:detected-assets'
 import { SidebarSection } from './SidebarSection'
 import { ContactItem } from './ContactItem'
 import { SkillCategory } from './SkillCategory'
 import { TechBadge } from './TechBadge'
 
-function SidebarPhoto({ photo, name, emoji }: { photo?: string; name: string; emoji?: string }) {
+function SidebarPhoto({ emoji }: { emoji?: string }) {
   return (
     <div className="flex justify-center mb-6">
       <div className="w-40 h-40 rounded-full bg-linear-to-br from-resume-primary to-resume-primary-light flex items-center justify-center border-2 border-resume-bg/30 shadow-lg">
@@ -23,12 +21,7 @@ export function Sidebar() {
 
   return (
     <div className="md:w-[38%] bg-linear-to-b from-resume-sidebar-from to-resume-sidebar-to p-8">
-      {/* Photo / Profile image — priority: config > auto-detected > emoji fallback */}
-      <SidebarPhoto
-        photo={(personal.photo || detectedAssets.photo) ? assetUrl(personal.photo || detectedAssets.photo!) : undefined}
-        name={personal.name}
-        emoji={personal.photoBackEmoji}
-      />
+      <SidebarPhoto emoji={personal.photoBackEmoji} />
 
       {/* Contact */}
       <SidebarSection title={resolve(labels.sections.contact)} className='mt-10'>
@@ -48,7 +41,7 @@ export function Sidebar() {
                 <div className="flex flex-wrap gap-3">
                   {category.items.map((item) => {
                     const techName = typeof item.name === 'string' ? item.name : Object.values(item.name)[0]
-                    return <TechBadge key={techName} tech={techName} color={item.color} featured={item.featured} />
+                    return <TechBadge key={techName} tech={techName} color={item.color} featured={item.featured} size="compact" />
                   })}
                 </div>
               )}
@@ -70,12 +63,12 @@ export function Sidebar() {
                     return (
                       <div
                         key={`${name}-${j}`}
-                        className="flex w-full items-center justify-between gap-3 rounded-lg border border-cyan-300/50 border-l-4 border-l-cyan-400 bg-cyan-50/80 px-3 py-2 text-sm text-resume-text dark:border-cyan-400/30 dark:bg-cyan-400/10"
+                        className="flex w-full items-center justify-between gap-3 rounded-lg border border-resume-primary/20 bg-resume-primary/5 px-3 py-2 text-sm text-resume-text"
                       >
                         <span className="font-semibold">{name}</span>
 
                         {level && (
-                          <span className="rounded-md bg-cyan-200/60 px-2 py-1 text-xs font-bold text-cyan-800 dark:bg-cyan-400/15 dark:text-cyan-200">
+                          <span className="rounded bg-resume-primary/15 px-2 py-0.5 text-xs font-medium text-resume-text">
                             {level}
                           </span>
                         )}
@@ -85,12 +78,11 @@ export function Sidebar() {
                 </div>
               )}
               {category.type === 'bullets' && (
-                <div className="text-ml text-resume-text-secondary">
+                <div className="space-y-1 text-sm text-resume-text-secondary">
                   {category.items.map((item, index) => (
-                    <span key={index}>
+                    <div key={index}>
                       • {typeof item.name === 'string' ? item.name : resolve(item.name)}
-                      <br />
-                    </span>
+                    </div>
                   ))}
                 </div>
               )}

@@ -57,12 +57,8 @@ function ensureDarkModeReadable(hex: string): string {
   return color
 }
 
-/** Threshold above which a color is considered "light" and needs darker text. */
-const LUMINANCE_THRESHOLD = 0.4
-
 export function TechBadge({ tech, color: colorOverride, featured, size = 'default' }: TechBadgeProps) {
   const color = colorOverride ?? getTechColor(tech)
-  const isLight = getLuminance(color) > LUMINANCE_THRESHOLD
   const darkModeColor = ensureDarkModeReadable(color)
   const sizeClassName =
     size === 'compact'
@@ -76,8 +72,8 @@ export function TechBadge({ tech, color: colorOverride, featured, size = 'defaul
       <span
         className={`${sizeClassName} rounded font-medium dark:hidden relative inline-block`}
         style={{
-          backgroundColor: getTechLightBackground(tech) ?? `${color}20`,
-          color: isLight ? '#374151' : color,
+          backgroundColor: getTechLightBackground(tech) ?? `${color}40`,
+          color: `color-mix(in srgb, ${color} 40%, #111827)`,
         }}
       >
         {tech}
@@ -87,7 +83,7 @@ export function TechBadge({ tech, color: colorOverride, featured, size = 'defaul
       <span
         className={`${sizeClassName} rounded font-medium hidden dark:inline relative`}
         style={{
-          backgroundColor: `${darkModeColor}20`,
+          backgroundColor: `${darkModeColor}30`,
           color: darkModeColor,
         }}
       >

@@ -54,6 +54,12 @@ export function ExperienceItem({
 }: ExperienceItemProps) {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const { isDesktop } = useBreakpoints()
+  const isExpanded = isDesktop ? expanded : isModalOpen
+  const companyParts = company.split(/(\*[^*]+\*)/g)
+  const plainCompany = companyParts.map((part) => part.startsWith('*') && part.endsWith('*') ? part.slice(1, -1) : part).join('')
+  const formattedCompany = companyParts.map((part, i) =>
+    part.startsWith('*') && part.endsWith('*') ? <em key={i}>{part.slice(1, -1)}</em> : part
+  )
   const handleClick = () => {
     if (!details) return
     if (isDesktop) {
@@ -73,7 +79,7 @@ export function ExperienceItem({
     >
       <button
         onClick={handleClick}
-        aria-expanded={details ? expanded : undefined}
+        aria-expanded={details ? isExpanded : undefined}
         className="w-full text-left group relative z-10 cursor-pointer"
       >
         <div
@@ -84,67 +90,57 @@ export function ExperienceItem({
               : 'hover:bg-resume-primary/5'
           )}
         >
-          <div className="flex items-start gap-4">
-            <div className="w-24 shrink-0 flex flex-col items-center">
-              <span className="text-xs font-bold text-resume-primary">{year}</span>
-              {logo ? (
-                <div className={cn(
-                  'flex items-center justify-center h-full',
-                  logo?.includes('chrono') ? 'py-5 mt-2' : 'py-10 mt-4'
-                )}>
-                  <div className={cn(
-                    'rounded-lg flex items-center justify-center',
-                    logo?.includes('chrono') ? 'bg-white w-16 h-16' : ''
-                  )}>
-                    <img src={logo} alt={company} className={cn(
-                      'opacity-80 rounded-lg',
-                      logo?.includes('chrono') ? 'h-12' : 'h-20'
-                    )} />
-                  </div>
-                </div>
-              ) : (
-                <span className="text-xs font-bold text-resume-primary"></span>
+          <div className="grid grid-cols-[minmax(6rem,max-content)_minmax(0,1fr)] gap-x-4">
+            <div className="self-center text-center">
+              {type && (
+                <span className="text-xs px-2 py-0.5 bg-resume-primary/10 text-resume-primary rounded">
+                  {type}
+                </span>
               )}
             </div>
-
-            <div className="flex-1 min-w-0 relative">
+            <div className="min-w-0 relative">
               {details && (
                 <div className="absolute top-0 right-0 w-5 h-5 flex items-center justify-center">
                   {/* Animated spinning ring background */}
                   <motion.div
                     initial={false}
-                    animate={expanded ? { rotate: 0, opacity: 0 } : { rotate: 360, opacity: 1 }}
-                    transition={expanded ? { duration: 0.2 } : { duration: 2, repeat: Infinity, ease: 'linear' }}
+                    animate={isExpanded ? { rotate: 0, opacity: 0 } : { rotate: 360, opacity: 1 }}
+                    transition={isExpanded ? { duration: 0.2 } : { duration: 2, repeat: Infinity, ease: 'linear' }}
                     className="absolute inset-0 rounded-full border-2 border-transparent border-t-resume-text-pink/40 border-r-resume-text-pink/40"
                   />
                   {/* Chevron icon */}
                   <motion.div
                     initial={false}
-                    animate={{ rotate: expanded ? 180 : 0 }}
+                    animate={{ rotate: isExpanded ? 180 : 0 }}
                     transition={{ duration: 0.2 }}
                   >
                     <ChevronDownIcon className="w-4 h-4 text-resume-text-pink" />
                   </motion.div>
                 </div>
               )}
-              <div className="flex items-center gap-2 flex-wrap pr-6 md:pr-0">
-                <h3 className="text-ml font-bold text-resume-text-secondary">{company}</h3>
-                {type && (
-                  <span className="text-xs px-2 py-0.5 bg-resume-primary/10 text-resume-primary rounded">
-                    {type}
-                  </span>
-                )}
+              <div className="flex items-baseline gap-2 flex-wrap pr-6 md:pr-0">
+                <h3 className="text-ml font-bold text-resume-text-secondary">{formattedCompany}</h3>
               </div>
-              <p className="text-ms text-resume-text mt-0.5 font-extrabold">{role}</p>
-              <p className="text-sm text-resume-text-secondary/80 mt-1 whitespace-pre-line line-clamp-8">{renderBoldText(description)}</p>
-
-              {subItem && (
-                <div className="mt-3 pl-3 border-l-2 border-resume-primary/20">
-                  <p className="text-xs font-medium text-resume-text">{subItem.title}</p>
-                  <p className="text-xs text-resume-text-secondary">{subItem.description}</p>
+            </div>
+            <span className="mt-0.5 self-baseline whitespace-nowrap text-center text-xs font-bold text-resume-primary">{year}</span>
+            <p className="mt-0.5 self-baseline text-ms text-resume-text font-extrabold">{role}</p>
+            <div className="mt-1 flex items-center justify-center">
+              {logo && (
+                <div className={cn(
+                  'w-16 h-16 rounded-lg flex items-center justify-center',
+                  logo.includes('chrono') && 'bg-white'
+                )}>
+                  <img src={logo} alt={plainCompany} className="h-12 max-w-full object-contain opacity-80 rounded-lg" />
                 </div>
               )}
             </div>
+            <p className="mt-1 self-center text-sm text-resume-text-secondary/80 whitespace-pre-line line-clamp-8">{renderBoldText(description)}</p>
+            {subItem && (
+              <div className="col-start-2 mt-3 pl-3 border-l-2 border-resume-primary/20">
+                <p className="text-xs font-medium text-resume-text">{subItem.title}</p>
+                <p className="text-xs text-resume-text-secondary">{subItem.description}</p>
+              </div>
+            )}
           </div>
 
           {techs.length > 0 && (
@@ -194,7 +190,7 @@ export function ExperienceItem({
             onClose={() => setIsModalOpen(false)}
             header={
               <div>
-                <h2 className="font-semibold text-lg text-resume-text">{company}</h2>
+                <h2 className="font-semibold text-lg text-resume-text">{formattedCompany}</h2>
                 <p className="text-sm text-resume-primary">{role}</p>
                 <p className="text-xs text-resume-text-secondary mt-1">{year}</p>
               </div>

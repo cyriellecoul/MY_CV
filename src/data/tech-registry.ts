@@ -13,6 +13,9 @@ const TECH_REGISTRY = {
   'Manual Testing': { color: '#8338EC' },
   'QA Automation': { color: '#FF006E' },
   'Selenium WebDriver': { color: '#00C853' },
+  'Tests fonctionnels': { color: '#15803D' },
+  'Tests de régression': { color: '#3A86FF' },
+  'Intégration et tests d’API REST': { color: '#00F5D4' },
 
   // ===== Bug tracking / collaboration =====
   Jira: { color: '#00A6FB' },
@@ -90,11 +93,13 @@ const TECH_REGISTRY = {
 
   // ===== Soft Skills =====
   'Analyse des besoins': { color: '#FF006E' },
-  'Rédaction de documentation': { color: '#FF5733' },
-  "Travail d'équipe": { color: '#FF9E00' },
+  'Rédaction de documentation': { color: '#A6FF00' },
+  "Travail d'équipe": { color: '#FF1493' },
   'Adaptabilité/Flexibilité': { color: '#00C853' },
   'Modélisation des processus': { color: '#00E676' },
-  'Suivi de projets': { color: '#00DD88' },
+  'Suivi de projets': { color: '#3A86FF' },
+  'Suivi des retours utilisateurs': { color: '#FF1493' },
+  'Développement continu des compétences': { color: '#FF5252' },
   Autonomie: { color: '#FF5252' },
   'Service à la clientèle': { color: '#0066FF' },
   Rigueur: { color: '#7B00FF' },

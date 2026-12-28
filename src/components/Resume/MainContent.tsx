@@ -2,19 +2,25 @@ import { useState } from 'react'
 import { useTranslation } from '@/lib/i18n'
 import { resumeConfig } from '@/data/resume-config'
 import { ExperienceItem } from './ExperienceItem'
-import { ProjectItem } from './ProjectItem'
 import { EducationItem } from './EducationItem'
 
 export function MainContent() {
   const { resolve, resolveArray } = useTranslation()
-  const { personal, experiences, projects, education, labels } = resumeConfig
-  const [expandedExp, setExpandedExp] = useState<string | null>(() => {
-    const detailsOpenExp = experiences.find((exp) => exp.detailsOpen)
-    return detailsOpenExp ? detailsOpenExp.id : null
-  })
+  const { personal, experiences, education, labels } = resumeConfig
+  const [expandedExp, setExpandedExp] = useState(
+    () => new Set(experiences.filter((exp) => exp.detailsOpen).map((exp) => exp.id))
+  )
 
   const toggleExp = (id: string) => {
-    setExpandedExp(expandedExp === id ? null : id)
+    setExpandedExp((previous) => {
+      const next = new Set(previous)
+      if (next.has(id)) {
+        next.delete(id)
+      } else {
+        next.add(id)
+      }
+      return next
+    })
   }
 
   const experienceLabels = {
@@ -63,7 +69,7 @@ export function MainContent() {
               role={resolve(exp.role)}
               description={resolve(exp.description)}
               techs={exp.techs}
-              expanded={expandedExp === exp.id}
+              expanded={expandedExp.has(exp.id)}
               onToggle={() => toggleExp(exp.id)}
               logo={exp.logo}
               details={
@@ -112,27 +118,6 @@ export function MainContent() {
         </div>
       </div>
 
-      {/* Projects */}
-      {projects && projects.length > 0 && labels.sections.projects && (
-        <div className="mt-8">
-          <h2 className="text-sm font-bold tracking-widest text-resume-text mb-4 pb-2 border-b border-resume-primary/20">
-            {resolve(labels.sections.projects)}
-          </h2>
-          <div className="space-y-1">
-            {projects.map((project) => (
-              <ProjectItem
-                key={project.id}
-                title={resolve(project.title)}
-                description={resolve(project.description)}
-                techs={project.techs}
-                url={project.url}
-                googlePlay={project.googlePlay}
-                appleStore={project.appleStore}
-              />
-            ))}
-          </div>
-        </div>
-      )}
     </div>
   )
 }

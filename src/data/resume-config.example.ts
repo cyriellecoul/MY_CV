@@ -64,32 +64,32 @@ export const resumeConfig: ResumeConfig = {
       items: [
         {
           name: {
-            en: 'Design and execution of functional, regression, and integration tests for web and mobile applications',
-            fr: 'Conception et exécution de tests fonctionnels, de régression et d’intégration pour des applications web et mobiles',
+            en: 'Functional, regression, and integration testing on web and mobile platforms',
+            fr: 'Tests fonctionnels, de régression et d’intégration sur des plateformes web et mobiles',
           },
         },
         {
           name: {
-            en: 'Automated testing, troubleshooting, and investigation of production issues',
-            fr: 'Tests automatisés, diagnostic et analyse des anomalies en production',
+            en: 'Diagnosis and tracking of issues across all environments',
+            fr: 'Diagnostic et suivi des anomalies dans tous les environnements',
           },
         },
         {
           name: {
-            en: 'REST API testing with Postman',
-            fr: 'Tests d’API REST avec Postman',
+            en: 'Testing REST API requests',
+            fr: 'Tests des requêtes API REST',
           },
         },
         {
           name: {
-            en: 'Requirements analysis and acceptance criteria',
-            fr: 'Analyse des besoins et définition des critères d’acceptation',
+            en: 'Analysis of requirements and acceptance criteria',
+            fr: 'Analyse des besoins et des critères d’acceptation',
           },
         },
         {
           name: {
-            en: 'Technical documentation, code reviews, and pull request validation',
-            fr: 'Documentation technique, revues de code et validation des pull requests',
+            en: 'Writing and improving technical documentation',
+            fr: 'Rédaction et évolution de la documentation technique',
           },
         },
       ],
@@ -104,15 +104,15 @@ export const resumeConfig: ResumeConfig = {
         { name: 'Jira', featured: true },
         { name: 'Confluence', featured: true },
         { name: 'Postman', featured: true },
-        { name: 'Git', featured: true },
+        { name: 'Git', color: '#15803D', featured: true },
         { name: 'Agile/Scrum', featured: true },
-        { name: 'Docker' },
-        { name: 'SQL' },
-        { name: 'GitHub', featured: true },
+        { name: 'Docker', featured: true },
+        { name: 'SQL', featured: true },
+        { name: 'GitHub' },
         { name: 'Bitbucket' },
         { name: 'SourceTree' },
-        { name: 'Code Review', featured: true },
-        { name: 'Pull Requests', featured: true },
+        { name: 'Code Review' },
+        { name: 'Pull Requests' },
         { name: 'Figma' },
         { name: 'Ngrok' },
       ],
@@ -121,12 +121,12 @@ export const resumeConfig: ResumeConfig = {
       title: { en: 'Mobile', fr: 'Mobile' },
       type: 'badges',
       items: [
-        { name: 'Kotlin', featured: true },
-        { name: 'Jetpack Compose', featured: true },
+        { name: 'Kotlin' },
+        { name: 'Jetpack Compose' },
         { name: 'Java' },
         { name: 'React Native' },
-        { name: 'Objective-C' },
-        { name: 'Android Studio', featured: true },
+        { name: 'Objective-C', color: '#C2410C' },
+        { name: 'Android Studio' },
         { name: 'Xcode' },
       ],
     },
@@ -136,8 +136,8 @@ export const resumeConfig: ResumeConfig = {
       items: [
         { name: 'JavaScript' },
         { name: 'Node.js' },
-        { name: 'REST APIs' },
-        { name: 'React' },
+        { name: 'REST APIs', featured: true },
+        { name: 'React', color: '#0E7490' },
         { name: 'CSS' },
         { name: 'MongoDB' },
         { name: 'HTML' },
@@ -158,7 +158,7 @@ export const resumeConfig: ResumeConfig = {
   experiences: [
     {
       id: 'company-a',
-      company: { en: 'Cofomo - Consulting for ARTM', fr: "Cofomo - Consultante pour l'ARTM" },
+      company: { en: 'Cofomo - *Consulting for ARTM*', fr: "Cofomo - *Consultante pour l'ARTM*" },
       role: { en: 'Android Developer', fr: 'Développeuse Android' },
       type: { en: 'Montréal', fr: 'Montréal' },
       period: { en: '06/2026 - 12/2026', fr: '06/2026 - 12/2026' },
@@ -218,27 +218,29 @@ export const resumeConfig: ResumeConfig = {
     {
       id: 'company-b',
       company: { en: 'mPhase', fr: 'mPhase' },
-      role: { en: 'QA Analyst & Software Developer', fr: 'Analyste QA et développeuse logicielle' },
+      role: {
+        en: 'QA Analyst & Software Developer',
+        fr: 'Analyste QA, Développeuse Web et Mobile',
+      },
       type: { en: 'Montréal', fr: 'Montréal' },
       period: { en: '02/2021 - 10/2025', fr: '02/2021 - 10/2025' },
       logo: '/MY_CV/images/mtransport-logo.svg',
       description: {
-        en: 'Quality assurance and software development for a web platform and mobile applications used by more than 10,000 people.',
-        fr: 'Assurance qualité et développement logiciel d’une plateforme web et d’applications mobiles utilisées par plus de 10 000 personnes, au sein d’une équipe Agile/Scrum.',
+        en: 'Contributed within a small **Agile/Scrum** team to school transportation platforms used by **more than 10,000 people**.',
+        fr: 'Participation, au sein d’une petite équipe **Agile/Scrum**, à l’évolution de plateformes destinées au transport scolaire et utilisées par **plus de 10 000 personnes**.',
       },
       techs: [
         'Tests fonctionnels',
         'Tests de régression',
-        'Tests d’intégration',
-        'Tests d’API REST',
-        'Jira',
-        'Postman',
-        'Analyse des besoins',
+        'Intégration et tests d’API REST',
+        'Suivi des retours utilisateurs',
+        'Développement continu des compétences',
         'Rédaction de documentation',
         'Rigueur',
         'Suivi de projets',
       ],
       isHighlighted: true,
+      detailsOpen: true,
       details: {
         context1: {
           en: '',
@@ -250,18 +252,16 @@ export const resumeConfig: ResumeConfig = {
         },
         tasks: {
           en: [
-            'Designed and executed **functional, regression, and integration tests**, and tested **REST APIs** with the back-end team.',
-            'Helped define **client needs and acceptance criteria** with multidisciplinary teams.',
-            'Participated in **code reviews** and **pull request validation** within an Agile/Scrum team.',
-            'Contributed to **front-end and mobile solutions** alongside multidisciplinary teams.',
-            'Wrote **technical documentation** and presented **feature demos** to the team to share progress and gather feedback.',
+            'Designed and executed **functional, regression, and integration tests**, alongside **REST API tests** using Postman and Ngrok.',
+            'Helped define **client needs**, **acceptance criteria**, and **task priorities**.',
+            'Regularly updated **internal technical documentation on Confluence**.',
+            'Verified **consistency across front-end and mobile platforms**, including the **user interface** and **data sent and received**.',
           ],
           fr: [
-            'Conception et exécution de **tests fonctionnels, de régression et d’intégration**, ainsi que de **tests d’API REST** avec l’équipe back-end.',
-            'Contribution à la définition des **besoins clients et des critères d’acceptation** avec des équipes multidisciplinaires.',
-            'Participation aux **revues de code** et à la validation des **pull requests** au sein d’une équipe Agile/Scrum.',
-            'Contribution à des **solutions front-end et mobiles** avec des équipes multidisciplinaires.',
-            'Rédaction de **documentation technique** et présentation de démos pour partager l’avancement et recueillir des commentaires.',
+            'Création et exécution de **tests fonctionnels, de régression et d’intégration**, en complément de **tests d’API REST** réalisés avec Postman et Ngrok.',
+            'Participation à la définition des **besoins clients**, aux **critères d’acceptation** et aux **niveaux de priorité des tâches**.',
+            "Mise à jour récurrente d'une **documentation technique interne sur Confluence**.",
+            'Vérification de la **cohérence entre les plateformes front-end et mobiles**, autant au niveau de l’**interface utilisateur** que pour les **données envoyées et reçues**.',
           ],
         },
         features: {
@@ -282,8 +282,8 @@ export const resumeConfig: ResumeConfig = {
       period: { en: '02/2018 - 09/2019', fr: '02/2018 - 09/2019' },
       logo: '/MY_CV/images/commu-logo.svg',
       description: {
-        en: 'Managed technical aspects of the vehicle fleet, including inspections, transfers to car wash or charging stations, and equipping vehicles with missing essentials.',
-        fr: "Gestion technique de la flotte automobile : inspections, transferts vers les stations de lavage ou de recharge, ajout d'équipements de base manquants...",
+        en: '**Managed technical aspects of the vehicle fleet**: including inspections, transfers to car wash or charging stations, and equipping vehicles with missing essentials.',
+        fr: "**Gestion technique de la flotte automobile** : inspections, transferts vers les stations de lavage ou de recharge, ajout d'équipements de base manquants...",
       },
       techs: [
         "Travail d'équipe",
@@ -294,6 +294,7 @@ export const resumeConfig: ResumeConfig = {
         'Résolution de problèmes',
       ],
       isHighlighted: true,
+      detailsOpen: true,
       details: {
         context1: {
           en: '',
@@ -301,12 +302,12 @@ export const resumeConfig: ResumeConfig = {
         },
         tasks: {
           en: [
-            'Coordinated daily activity tracking with the logistics team using the internal application.',
-            'Proposed solutions to improve team coordination and operations.',
+            '**Monitored and checked technical issues** affecting the vehicle fleet while updating **data in real time** through the internal application.',
+            'Proposed solutions to improve **team operations and efficiency**.',
           ],
           fr: [
-            'Coordination quotidienne du suivi des activités avec l’équipe logistique à l’aide de l’application interne.',
-            'Proposition de solutions pour améliorer la coordination et le fonctionnement de l’équipe.',
+            '**Suivi et vérification des enjeux techniques** de la flotte automobile tout en mettant à jour les **données en temps réel** via l’application interne.',
+            "Proposition de solutions pour **améliorer le fonctionnement et l'efficacité** de l’équipe.",
           ],
         },
         training: {
