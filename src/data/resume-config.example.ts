@@ -18,12 +18,12 @@ export const resumeConfig: ResumeConfig = {
     photo: '/images/profile.png',
     photoBackEmoji: '👩‍💻', // Shown when clicking the photo (3D flip)
     title: {
-      en: 'Android Software Developer',
-      fr: 'Développeuse Logiciel Android',
+      en: 'Software Developer',
+      fr: 'Développeuse Logiciel',
     },
     titleSpecialized: {
-      en: '+ 5 years of experience in software development',
-      fr: '+ de 5 ans d’expérience en développement logiciel',
+      en: 'Over 5 years of experience in development and evolving mobile solutions.',
+      fr: '+ de 5 ans d’expérience en conception et évolution de solutions mobiles.',
     },
     location: 'Montréal, Québec',
   },
@@ -58,6 +58,53 @@ export const resumeConfig: ResumeConfig = {
   // ===== SKILLS =====
   skills: [
     {
+      title: { en: 'Mobile', fr: 'Mobile' },
+      type: 'badges',
+      items: [
+        { name: 'Kotlin', featured: true },
+        { name: 'Jetpack Compose', featured: true },
+        { name: 'Java' },
+        { name: 'React Native' },
+        { name: 'Objective-C' },
+        { name: 'Android Studio', featured: true },
+        { name: 'Xcode' },
+      ],
+    },
+    {
+      title: { en: 'Web & Backend', fr: 'Web & Back-End' },
+      type: 'badges',
+      items: [
+        { name: 'JavaScript' },
+        { name: 'Node.js' },
+        { name: 'REST APIs' },
+        { name: 'SQL' },
+        { name: 'React' },
+        { name: 'CSS' },
+        { name: 'MongoDB' },
+        { name: 'HTML' },
+        { name: 'Angular' },
+      ],
+    },
+    {
+      title: { en: 'Tools, Collaboration & Quality', fr: 'Outils, Collaboration & Qualité' },
+      type: 'badges',
+      items: [
+        { name: 'Jira' },
+        { name: 'GitHub', featured: true },
+        { name: 'Figma' },
+        { name: 'Agile/Scrum', featured: true },
+        { name: 'SourceTree' },
+        { name: 'Bitbucket' },
+        { name: 'Confluence', featured: true },
+        { name: 'Git', featured: true },
+        { name: 'Docker' },
+        { name: 'Ngrok' },
+        { name: 'Code Review', featured: true },
+        { name: 'Pull Requests', featured: true },
+        { name: 'Postman' },
+      ],
+    },
+    {
       title: { en: 'Languages', fr: 'Langues' },
       type: 'languages',
       items: [
@@ -72,45 +119,10 @@ export const resumeConfig: ResumeConfig = {
     //     { name: { en: 'Functional, regression, and exploratory testing (web & mobile)', fr: 'Tests fonctionnels, de régression et exploratoires (web et mobile)' } },
     //     { name: { en: 'Test case design, execution, and defect tracking', fr: 'Conception, exécution des cas de test et suivi des anomalies' } },
     //     { name: { en: 'Automated testing using Selenium WebDriver', fr: 'Tests automatisés avec Selenium WebDriver' } },
-    //     { name: { en: 'API testing with Postman', fr: 'Tests d’API avec Postman' } },
+    //     { name: { en: 'API testing with Postman', fr: 'Tests d'API avec Postman' } },
     //     { name: { en: 'Test management and bug tracking using Jira', fr: 'Gestion des tests et suivi des anomalies avec Jira' } },
     //   ]
     // },
-    {
-      title: { en: 'Tools & Tech Stack', fr: 'Outils & Tech Stack' },
-      type: 'badges',
-      items: [
-        { name: 'Kotlin' },
-        { name: 'Jetpack Compose' },
-        { name: 'Android Studio' },
-        { name: 'Java' },
-        { name: 'Git' },
-        { name: 'Code Review' },
-        { name: 'Pull Requests' },
-        { name: 'GitHub' },
-        { name: 'Agile/Scrum' },
-        { name: 'Jira' },
-        { name: 'Confluence' },
-        { name: 'Postman' },
-        { name: 'REST APIs' },
-        { name: 'Ngrok' },
-        { name: 'MongoDB' },
-        { name: 'JavaScript' },
-        { name: 'Node.js' },
-        { name: 'SQL' },
-        { name: 'Figma' },
-        { name: 'Bitbucket' },
-        { name: 'Angular' },
-        { name: 'Xcode' },
-        { name: 'SourceTree' },
-        { name: 'Docker' },
-        { name: 'Objective-C' },
-        { name: 'HTML' },
-        { name: 'CSS' },
-        { name: 'React' },
-        { name: 'React Native' },
-      ],
-    },
   ],
 
   // ===== PROFESSIONAL EXPERIENCES =====
@@ -123,17 +135,17 @@ export const resumeConfig: ResumeConfig = {
       period: { en: '06/2026 - 12/2026', fr: '06/2026 - 12/2026' },
       logo: 'images/logo-chrono.svg',
       description: {
-        en: 'Design, development, and testing of the latest native Android version of **Chrono**.',
-        fr: 'Conception, développement et tests de la dernière version native Android de **Chrono**.',
+        en: 'Design, development, and testing of the latest native (Kotlin & Jetpack Compose) version of **Chrono**.',
+        fr: 'Conception, développement et tests de la dernière version native (Kotlin & Jetpack Compose) de **Chrono**.',
       },
       techs: [
         'Développement Android',
         'Implication active',
         'Analyse des besoins',
-        'Diagnostic & Résolution de problèmes',
-        'Tests fonctionnels et automatisés',
-        'Documentation technique',
         'Autonomie',
+        'Diagnostic & Résolution de problèmes',
+        'Tests fonctionnels & automatisés',
+        'Documentation technique',
         'Gestion des risques',
       ],
       isHighlighted: true,
@@ -144,23 +156,23 @@ export const resumeConfig: ResumeConfig = {
           fr: '',
         },
         context2: {
-          en: '**Chrono** enables public transit users in the Greater Montreal area to plan trips, track bus arrivals in real time, and top up OPUS cards using their phones.',
-          fr: "**Chrono** permet aux usagers du transport collectif de la région métropolitaine de Montréal de planifier leurs déplacements, de suivre l'arrivée des autobus en temps réel et de recharger leur carte OPUS avec leur téléphone.",
+          en: '',
+          fr: '',
         },
         tasks: {
           en: [
-            '**Design, develop, and maintain** the application to deliver an optimal user experience.',
-            'Implement **quality, optimized code** while respecting **development best practices** and keeping up with the evolution of languages, technologies, and standards.',
-            '**Ensure production environment stability**, **remain attentive to** user needs and challenges, and quickly resolve failures.',
-            'Collaborate with **cross-functional teams** (product, design, QA, backend) and **demonstrate** the latest features developed.',
-            '**Participate in code reviews**, contribute to documentation improvement, and support **knowledge transfer**.',
+            '**Develop new Android features** using Kotlin and Jetpack Compose.',
+            '**Maintain and improve Chrono**, a public transit app for the Greater Montreal area. --- Complete redesign of the application to integrate a payment system.',
+            '**Collaborate with product, design, QA, and backend teams** to design features that meet project needs.',
+            '**Reduce and prevent production issues** through troubleshooting, automated testing, and code reviews.',
+            '**Demonstrate deliverables regularly** to stakeholders to accelerate validation.',
           ],
           fr: [
-            "**Concevoir, développer et maintenir** l'application pour offrir une expérience utilisateur optimale.",
-            "Implémenter du **code de qualité**, optimisé et facile à maintenir, en respectant les **bonnes pratiques de développement** et en suivant l'évolution des langages, technologies et standards.",
-            "**Assurer la stabilité** des environnements de production, **être à l'écoute** des besoins et des enjeux rencontrés par les utilisateurs·ices, et intervenir rapidement pour résoudre les problèmes.",
-            'Collaborer avec les **équipes multidisciplinaires** (produit, design, QA, backend) et faire des démos des dernières fonctionnalités développées.',
-            "**Participer aux revues de code**, à l\'amélioration de la documentation et au transfert de connaissances.",
+            '**Développement de nouvelles fonctionnalités Android** avec Kotlin et Jetpack Compose.',
+            "**Maintenance et amélioration de l'application Chrono**, utilisée pour le transport collectif dans la région de Montréal. --- Refonte complète de l'application pour intégrer un système de paiement.",
+            '**Collaboration avec les équipes produit, design, QA et backend** pour concevoir des fonctionnalités adaptées aux besoins du projet.',
+            '**Réduction et prévention des anomalies** en production grâce au diagnostic, aux tests automatisés et aux revues de code.',
+            '**Démonstration régulière des livrables** aux parties prenantes pour accélérer les validations.',
           ],
         },
         features: {
@@ -182,7 +194,7 @@ export const resumeConfig: ResumeConfig = {
       logo: '/MY_CV/images/mtransport-logo.svg',
       description: {
         en: 'Product development, implementation, and testing of a web platform and its associated applications used by more than 10,000 users.',
-        fr: 'Conception, développement et tests d’une plateforme web et de ses applications associées utilisées par plus de 10 000 utilisateurs·rices.',
+        fr: 'Développement et amélioration d’une plateforme web et de solutions mobiles utilisées par plus de 10 000 utilisateurs·rices, dans une équipe Agile/Scrum.',
       },
       techs: [
         "Esprit d'analyse",
@@ -199,8 +211,8 @@ export const resumeConfig: ResumeConfig = {
           fr: '',
         },
         context2: {
-          en: 'At mPhase, I worked within a team of 10 developers in an Agile/Scrum environment with time-boxed sprints, utilizing a CI/CD pipeline (GitHub Actions, Sentry), and conducting code reviews and branch checkouts for every pull request.',
-          fr: "À mPhase, j'ai travaillé avec une équipe de 10 développeur·euse·s appliquant la méthodologie Agile/Scrum basée sur des sprints d'une durée définie, pipeline CI/CD avec GitHub Actions et Sentry, code review et checkout sur chaque PR.",
+          en: '',
+          fr: '',
         },
         tasks: {
           en: [
@@ -229,7 +241,7 @@ export const resumeConfig: ResumeConfig = {
     {
       id: 'company-c',
       company: { en: 'Communauto', fr: 'Communauto' },
-      role: { en: 'Road agent', fr: 'Agente de route' },
+      role: { en: 'Vehicle Operations Specialist', fr: 'Agente de route' },
       type: { en: 'Montréal', fr: 'Montréal' },
       period: { en: '02/2018 - 09/2019', fr: '02/2018 - 09/2019' },
       logo: '/MY_CV/images/commu-logo.svg',
@@ -248,8 +260,8 @@ export const resumeConfig: ResumeConfig = {
       isHighlighted: true,
       details: {
         context1: {
-          en: 'Leading car-sharing company in Canada, operating over 4,500 self-service vehicles in 6 cities."',
-          fr: 'Leader de l’autopartage au Canada avec plus de 4500 véhicules en libre-service dans 6 villes.',
+          en: '',
+          fr: '',
         },
         tasks: {
           en: [
@@ -380,7 +392,7 @@ export const resumeConfig: ResumeConfig = {
       details: [
         {
           en: 'In all its forms: exhibitions, museums, circus, music, theater, etc.)',
-          fr: 'Sous toutes ses formes : expositions, musées, cirque, musique, théâtre, etc.)',
+          fr: 'Sous toutes ses formes : expositions, musées, cirque, musique, théâtre, etc.',
         },
       ],
     },

@@ -108,7 +108,7 @@ const TECH_REGISTRY = {
   "Conception d'interfaces mobiles": { color: '#FF006E' },
   'Implication active': { color: '#00D4FF' },
   'Documentation technique': { color: '#A78BFA', lightBackground: '#F3E8FF' },
-  'Tests fonctionnels et automatisés': { color: '#3A86FF' },
+  'Tests fonctionnels & automatisés': { color: '#3A86FF' },
   'Diagnostic & Résolution de problèmes': { color: '#FFBE0B' },
   'Résolution de problèmes': { color: '#FFBE0B' },
 } as const satisfies Record<string, { color: string; lightBackground?: string }>;

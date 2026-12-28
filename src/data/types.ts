@@ -27,6 +27,7 @@ export interface SkillItem {
   color?: string
   level?: LocalizedString
   details?: string
+  featured?: boolean
 }
 
 // ===== EXPERIENCES =====

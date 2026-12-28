@@ -4,6 +4,8 @@ interface TechBadgeProps {
   tech: string
   /** Override color. If not provided, resolved from tech-registry. */
   color?: string
+  /** Highlight this badge as featured/important */
+  featured?: boolean
 }
 
 /**
@@ -57,7 +59,7 @@ function ensureDarkModeReadable(hex: string): string {
 /** Threshold above which a color is considered "light" and needs darker text. */
 const LUMINANCE_THRESHOLD = 0.4
 
-export function TechBadge({ tech, color: colorOverride }: TechBadgeProps) {
+export function TechBadge({ tech, color: colorOverride, featured }: TechBadgeProps) {
   const color = colorOverride ?? getTechColor(tech)
   const isLight = getLuminance(color) > LUMINANCE_THRESHOLD
   const darkModeColor = ensureDarkModeReadable(color)
@@ -66,23 +68,25 @@ export function TechBadge({ tech, color: colorOverride }: TechBadgeProps) {
     <>
       {/* Light mode */}
       <span
-        className="px-2 py-1 rounded text-xs font-medium dark:hidden"
+        className="px-3 py-2 rounded text-base font-medium dark:hidden relative inline-block"
         style={{
           backgroundColor: getTechLightBackground(tech) ?? `${color}20`,
           color: isLight ? '#374151' : color,
         }}
       >
         {tech}
+        {featured && <span className="absolute -top-2 -right-2 text-lg">📌</span>}
       </span>
       {/* Dark mode */}
       <span
-        className="px-2 py-1 rounded text-xs font-medium hidden dark:inline"
+        className="px-3 py-2 rounded text-base font-medium hidden dark:inline relative"
         style={{
           backgroundColor: `${darkModeColor}20`,
           color: darkModeColor,
         }}
       >
         {tech}
+        {featured && <span className="absolute -top-2 -right-2 text-lg">📌</span>}
       </span>
     </>
   )
