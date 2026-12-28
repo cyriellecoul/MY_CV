@@ -18,20 +18,21 @@ export const resumeConfig: ResumeConfig = {
     photo: '/images/profile.png',
     photoBackEmoji: '👩‍💻', // Shown when clicking the photo (3D flip)
     title: {
-      en: 'Software Developer',
-      fr: 'Développeuse Logiciel',
+      en: 'QA Analyst | Software Quality Assurance',
+      fr: 'Analyste en assurance qualité logicielle',
     },
     titleSpecialized: {
-      en: 'Over 5 years of experience in development and evolving mobile solutions.',
-      fr: '+ de 5 ans d’expérience en conception et évolution de solutions mobiles.',
+      en: 'QA Analyst and software developer with 5+ years of experience on web and mobile products: designing and executing functional, regression, integration, and API tests, validating features, and investigating issues.',
+      fr: 'Analyste QA et développeuse logicielle, avec plus de 5 ans d’expérience sur des produits web et mobiles : conception et exécution de tests fonctionnels, de régression, d’intégration et d’API, validation des fonctionnalités et analyse des anomalies.',
     },
     location: 'Montréal, Québec',
   },
 
   // ===== SEO (used in <head> meta tags) =====
   seo: {
-    title: 'Cyrielle C — Software Developer',
-    description: 'Interactive resume of Cyrielle C, Software Developer.',
+    title: 'Cyrielle C — QA Analyst',
+    description:
+      'Interactive resume of Cyrielle C, QA Analyst specializing in web and mobile software quality.',
   },
 
   // ===== LANGUAGES =====
@@ -58,6 +59,65 @@ export const resumeConfig: ResumeConfig = {
   // ===== SKILLS =====
   skills: [
     {
+      title: { en: 'Quality Assurance & Testing', fr: 'Assurance qualité et tests' },
+      type: 'bullets',
+      items: [
+        {
+          name: {
+            en: 'Design and execution of functional, regression, and integration tests for web and mobile applications',
+            fr: 'Conception et exécution de tests fonctionnels, de régression et d’intégration pour des applications web et mobiles',
+          },
+        },
+        {
+          name: {
+            en: 'Automated testing, troubleshooting, and investigation of production issues',
+            fr: 'Tests automatisés, diagnostic et analyse des anomalies en production',
+          },
+        },
+        {
+          name: {
+            en: 'REST API testing with Postman',
+            fr: 'Tests d’API REST avec Postman',
+          },
+        },
+        {
+          name: {
+            en: 'Requirements analysis and acceptance criteria',
+            fr: 'Analyse des besoins et définition des critères d’acceptation',
+          },
+        },
+        {
+          name: {
+            en: 'Technical documentation, code reviews, and pull request validation',
+            fr: 'Documentation technique, revues de code et validation des pull requests',
+          },
+        },
+      ],
+    },
+    {
+      title: {
+        en: 'QA, Collaboration & Delivery Tools',
+        fr: 'Outils QA, collaboration et livraison',
+      },
+      type: 'badges',
+      items: [
+        { name: 'Jira', featured: true },
+        { name: 'Confluence', featured: true },
+        { name: 'Postman', featured: true },
+        { name: 'Git', featured: true },
+        { name: 'Agile/Scrum', featured: true },
+        { name: 'Docker' },
+        { name: 'SQL' },
+        { name: 'GitHub', featured: true },
+        { name: 'Bitbucket' },
+        { name: 'SourceTree' },
+        { name: 'Code Review', featured: true },
+        { name: 'Pull Requests', featured: true },
+        { name: 'Figma' },
+        { name: 'Ngrok' },
+      ],
+    },
+    {
       title: { en: 'Mobile', fr: 'Mobile' },
       type: 'badges',
       items: [
@@ -77,31 +137,11 @@ export const resumeConfig: ResumeConfig = {
         { name: 'JavaScript' },
         { name: 'Node.js' },
         { name: 'REST APIs' },
-        { name: 'SQL' },
         { name: 'React' },
         { name: 'CSS' },
         { name: 'MongoDB' },
         { name: 'HTML' },
         { name: 'Angular' },
-      ],
-    },
-    {
-      title: { en: 'Tools, Collaboration & Quality', fr: 'Outils, Collaboration & Qualité' },
-      type: 'badges',
-      items: [
-        { name: 'Jira' },
-        { name: 'GitHub', featured: true },
-        { name: 'Figma' },
-        { name: 'Agile/Scrum', featured: true },
-        { name: 'SourceTree' },
-        { name: 'Bitbucket' },
-        { name: 'Confluence', featured: true },
-        { name: 'Git', featured: true },
-        { name: 'Docker' },
-        { name: 'Ngrok' },
-        { name: 'Code Review', featured: true },
-        { name: 'Pull Requests', featured: true },
-        { name: 'Postman' },
       ],
     },
     {
@@ -112,17 +152,6 @@ export const resumeConfig: ResumeConfig = {
         { name: { en: 'English', fr: 'Anglais' }, level: { en: 'Advanced', fr: 'Avancé' } },
       ],
     },
-    // {
-    //   title: { en: 'Quality Assurance & Testing', fr: 'Assurance qualité et tests' },
-    //   type: 'bullets',
-    //   items: [
-    //     { name: { en: 'Functional, regression, and exploratory testing (web & mobile)', fr: 'Tests fonctionnels, de régression et exploratoires (web et mobile)' } },
-    //     { name: { en: 'Test case design, execution, and defect tracking', fr: 'Conception, exécution des cas de test et suivi des anomalies' } },
-    //     { name: { en: 'Automated testing using Selenium WebDriver', fr: 'Tests automatisés avec Selenium WebDriver' } },
-    //     { name: { en: 'API testing with Postman', fr: 'Tests d'API avec Postman' } },
-    //     { name: { en: 'Test management and bug tracking using Jira', fr: 'Gestion des tests et suivi des anomalies avec Jira' } },
-    //   ]
-    // },
   ],
 
   // ===== PROFESSIONAL EXPERIENCES =====
@@ -135,18 +164,19 @@ export const resumeConfig: ResumeConfig = {
       period: { en: '06/2026 - 12/2026', fr: '06/2026 - 12/2026' },
       logo: 'images/logo-chrono.svg',
       description: {
-        en: 'Design, development, and testing of the latest native (Kotlin & Jetpack Compose) version of **Chrono**.',
-        fr: 'Conception, développement et tests de la dernière version native (Kotlin & Jetpack Compose) de **Chrono**.',
+        en: 'Contributed to the **development and improvement of the new version of Chrono**, a public transit app for Greater Montreal.\nThis version includes a **payment system for the OPUS card**.',
+        fr: "Contribution au **développement et à l'amélioration** de la nouvelle version de **Chrono**, l'application de transport collectif de la région métropolitaine de Montréal.\nCette version propose notamment un **système de paiement pour la carte OPUS**, un outil de planification de trajets amélioré et une meilleure expérience utilisateur.",
       },
       techs: [
-        'Développement Android',
-        'Implication active',
         'Analyse des besoins',
         'Autonomie',
+        'Implication active',
+        'Gestion des risques',
+        "Intégration d'API REST",
+        'Développement Android',
+        'Documentation technique',
         'Diagnostic & Résolution de problèmes',
         'Tests fonctionnels & automatisés',
-        'Documentation technique',
-        'Gestion des risques',
       ],
       isHighlighted: true,
       detailsOpen: true,
@@ -161,18 +191,18 @@ export const resumeConfig: ResumeConfig = {
         },
         tasks: {
           en: [
-            '**Develop new Android features** using Kotlin and Jetpack Compose.',
-            '**Maintain and improve Chrono**, a public transit app for the Greater Montreal area. --- Complete redesign of the application to integrate a payment system.',
-            '**Collaborate with product, design, QA, and backend teams** to design features that meet project needs.',
-            '**Reduce and prevent production issues** through troubleshooting, automated testing, and code reviews.',
-            '**Demonstrate deliverables regularly** to stakeholders to accelerate validation.',
+            '**Contributed to the evolution of new features** by participating in meetings and suggesting improvements.',
+            '**Native Android development** (Kotlin and Jetpack Compose), and **analysis and prevention of production issues** during code reviews.',
+            '**Identified differences** between iOS and Android to ensure a consistent experience across both platforms.',
+            '**Collaborated with product, design, QA, and back-end teams** to clarify requirements and validate features.',
+            '**Regular demonstrations of releases** to keep the entire company informed of changes to the application.',
           ],
           fr: [
-            '**Développement de nouvelles fonctionnalités Android** avec Kotlin et Jetpack Compose.',
-            "**Maintenance et amélioration de l'application Chrono**, utilisée pour le transport collectif dans la région de Montréal. --- Refonte complète de l'application pour intégrer un système de paiement.",
-            '**Collaboration avec les équipes produit, design, QA et backend** pour concevoir des fonctionnalités adaptées aux besoins du projet.',
-            '**Réduction et prévention des anomalies** en production grâce au diagnostic, aux tests automatisés et aux revues de code.',
-            '**Démonstration régulière des livrables** aux parties prenantes pour accélérer les validations.',
+            "**Participation à l'évolution des nouvelles fonctionnalités** en m'impliquant dans les meetings et en suggérant des améliorations.",
+            '**Développement natif Android** (Kotlin et Jetpack Compose), **analyse et prévention des anomalies en production** lors des revues de code.',
+            '**Identification des différences** entre iOS et Android pour assurer une expérience similaire sur les deux plateformes.',
+            '**Collaboration avec les équipes responsables produit, design, QA et back-end** pour clarifier les besoins et valider les fonctionnalités.',
+            "**Démonstrations régulières des versions** pour que toute l'entreprise soit informée des évolutions de l'application.",
           ],
         },
         features: {
@@ -188,21 +218,25 @@ export const resumeConfig: ResumeConfig = {
     {
       id: 'company-b',
       company: { en: 'mPhase', fr: 'mPhase' },
-      role: { en: 'Software Developer & QA Analyst', fr: 'Développeuse logiciels & Analyste QA' },
+      role: { en: 'QA Analyst & Software Developer', fr: 'Analyste QA et développeuse logicielle' },
       type: { en: 'Montréal', fr: 'Montréal' },
       period: { en: '02/2021 - 10/2025', fr: '02/2021 - 10/2025' },
       logo: '/MY_CV/images/mtransport-logo.svg',
       description: {
-        en: 'Product development, implementation, and testing of a web platform and its associated applications used by more than 10,000 users.',
-        fr: 'Développement et amélioration d’une plateforme web et de solutions mobiles utilisées par plus de 10 000 utilisateurs·rices, dans une équipe Agile/Scrum.',
+        en: 'Quality assurance and software development for a web platform and mobile applications used by more than 10,000 people.',
+        fr: 'Assurance qualité et développement logiciel d’une plateforme web et d’applications mobiles utilisées par plus de 10 000 personnes, au sein d’une équipe Agile/Scrum.',
       },
       techs: [
-        "Esprit d'analyse",
+        'Tests fonctionnels',
+        'Tests de régression',
+        'Tests d’intégration',
+        'Tests d’API REST',
+        'Jira',
+        'Postman',
         'Analyse des besoins',
         'Rédaction de documentation',
         'Rigueur',
         'Suivi de projets',
-        'Souci du détail',
       ],
       isHighlighted: true,
       details: {
@@ -216,16 +250,18 @@ export const resumeConfig: ResumeConfig = {
         },
         tasks: {
           en: [
-            'Designed **front-end and mobile solutions** with multidisciplinary teams, helping define client needs and acceptance criteria.',
-            'Participated in **code reviews** and **pull request validation** within an Agile/Scrum team.',
             'Designed and executed **functional, regression, and integration tests**, and tested **REST APIs** with the back-end team.',
+            'Helped define **client needs and acceptance criteria** with multidisciplinary teams.',
+            'Participated in **code reviews** and **pull request validation** within an Agile/Scrum team.',
+            'Contributed to **front-end and mobile solutions** alongside multidisciplinary teams.',
             'Wrote **technical documentation** and presented **feature demos** to the team to share progress and gather feedback.',
           ],
           fr: [
-            'Conception de **solutions front-end et mobiles** avec des équipes multidisciplinaires, de la définition des besoins clients aux critères d’acceptation.',
-            'Participation aux **revues de code** et à la validation des **pull requests** au sein d’une équipe Agile/Scrum.',
             'Conception et exécution de **tests fonctionnels, de régression et d’intégration**, ainsi que de **tests d’API REST** avec l’équipe back-end.',
-            'Rédaction de **documentation technique** et **démos** à l’équipe dans le but de partager l’avancement des fonctionnalités et de recueillir les commentaires de l’équipe.',
+            'Contribution à la définition des **besoins clients et des critères d’acceptation** avec des équipes multidisciplinaires.',
+            'Participation aux **revues de code** et à la validation des **pull requests** au sein d’une équipe Agile/Scrum.',
+            'Contribution à des **solutions front-end et mobiles** avec des équipes multidisciplinaires.',
+            'Rédaction de **documentation technique** et présentation de démos pour partager l’avancement et recueillir des commentaires.',
           ],
         },
         features: {

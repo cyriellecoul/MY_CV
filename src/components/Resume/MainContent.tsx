@@ -29,17 +29,21 @@ export function MainContent() {
   return (
     <div className="md:w-[70%] p-8">
       {/* Header */}
-      <div className="text-center mb-8">
+      <div className="mb-8 border-b border-resume-primary/10 pb-6 text-center">
         <h1 className="text-3xl md:text-4xl font-bold tracking-[0.15em] text-resume-text">
           {personal.name.toUpperCase()}
         </h1>
-        <p className="text-base text-resume-text-secondary tracking-widest mt-2">
-          {resolve(personal.title).toUpperCase()}
-        </p>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+          <span aria-hidden="true" className="hidden h-px w-8 bg-resume-primary/40 sm:block" />
+          <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-resume-primary sm:text-base">
+            {resolve(personal.title)}
+          </h2>
+          <span aria-hidden="true" className="hidden h-px w-8 bg-resume-primary/40 sm:block" />
+        </div>
 
         {personal.titleSpecialized && (
-          <p className="text-ml text-resume-text-secondary tracking-widest mt-2 italic">
-            <strong> {resolve(personal.titleSpecialized)} </strong>
+          <p className="mx-auto mt-5 max-w-3xl rounded-r-xl border-l-4 border-resume-primary/60 bg-resume-primary/5 px-5 py-4 text-left text-sm font-medium leading-relaxed text-resume-text sm:text-base">
+            {resolve(personal.titleSpecialized)}
           </p>
         )}
       </div>

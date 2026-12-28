@@ -57,6 +57,7 @@ const TECH_REGISTRY = {
   // ===== API / Testing tools =====
   Postman: { color: '#FF6F00' },
   'REST APIs': { color: '#00F5D4' },
+  "Intégration d'API REST": { color: '#00F5D4' },
   Ngrok: { color: '#1D4ED8' },
   // ===== Mobile =====
 

@@ -6,6 +6,7 @@ interface TechBadgeProps {
   color?: string
   /** Highlight this badge as featured/important */
   featured?: boolean
+  size?: 'default' | 'compact'
 }
 
 /**
@@ -59,34 +60,39 @@ function ensureDarkModeReadable(hex: string): string {
 /** Threshold above which a color is considered "light" and needs darker text. */
 const LUMINANCE_THRESHOLD = 0.4
 
-export function TechBadge({ tech, color: colorOverride, featured }: TechBadgeProps) {
+export function TechBadge({ tech, color: colorOverride, featured, size = 'default' }: TechBadgeProps) {
   const color = colorOverride ?? getTechColor(tech)
   const isLight = getLuminance(color) > LUMINANCE_THRESHOLD
   const darkModeColor = ensureDarkModeReadable(color)
+  const sizeClassName =
+    size === 'compact'
+      ? 'max-w-full whitespace-normal px-2 py-1 text-xs leading-tight'
+      : 'px-3 py-2 text-base'
+  const featuredSizeClassName = size === 'compact' ? 'text-xs' : 'text-lg'
 
   return (
     <>
       {/* Light mode */}
       <span
-        className="px-3 py-2 rounded text-base font-medium dark:hidden relative inline-block"
+        className={`${sizeClassName} rounded font-medium dark:hidden relative inline-block`}
         style={{
           backgroundColor: getTechLightBackground(tech) ?? `${color}20`,
           color: isLight ? '#374151' : color,
         }}
       >
         {tech}
-        {featured && <span className="absolute -top-2 -right-2 text-lg">📌</span>}
+        {featured && <span className={`absolute -top-2 -right-2 ${featuredSizeClassName}`}>📌</span>}
       </span>
       {/* Dark mode */}
       <span
-        className="px-3 py-2 rounded text-base font-medium hidden dark:inline relative"
+        className={`${sizeClassName} rounded font-medium hidden dark:inline relative`}
         style={{
           backgroundColor: `${darkModeColor}20`,
           color: darkModeColor,
         }}
       >
         {tech}
-        {featured && <span className="absolute -top-2 -right-2 text-lg">📌</span>}
+        {featured && <span className={`absolute -top-2 -right-2 ${featuredSizeClassName}`}>📌</span>}
       </span>
     </>
   )

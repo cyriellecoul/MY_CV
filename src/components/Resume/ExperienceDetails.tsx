@@ -45,16 +45,19 @@ export function ExperienceDetailsContent({
   return (
     <div className="space-y-3">
       {variant === 'modal' && description && (
-        <p className="text-sm text-resume-text-secondary leading-relaxed">{renderBoldText(description)}</p>
+        <p className="text-sm text-resume-text-secondary leading-relaxed whitespace-pre-line">{renderBoldText(description)}</p>
       )}
 
-      <p className="text-sm text-resume-text-secondary italic border-l-2 border-resume-primary/30 pl-3">
-        {renderBoldText(context1)}
-      </p>
-      <p className="text-sm text-resume-text-secondary italic border-l-2 border-resume-primary/30 pl-3">
-        {context2 ? renderBoldText(context2) : ''}
-      </p>
-
+      {context1 && (
+        <p className="text-sm text-resume-text-secondary italic border-l-2 border-resume-primary/30 pl-3">
+          {renderBoldText(context1)}
+        </p>
+      )}
+      {context2 && (
+        <p className="text-sm text-resume-text-secondary italic border-l-2 border-resume-primary/30 pl-3">
+          {renderBoldText(context2)}
+        </p>
+      )}
 
       {variant === 'modal' && techs && techs.length > 0 && (
         <div>
@@ -69,7 +72,7 @@ export function ExperienceDetailsContent({
       {tasks && tasks.length > 0 && (
         <div className="mt-0">
           <p className="text-sm font-semibold text-resume-text mb-2">{labels.mainTasks}</p>
-          <ul className="text-ml text-resume-text-secondary space-y-0">
+          <ul className="text-sm text-resume-text-secondary space-y-2">
             {(variant === 'inline' ? tasks.slice(0, MAX_INLINE_TASKS) : tasks).map((task, i) => {
 
               // 👉 split sur '---'
