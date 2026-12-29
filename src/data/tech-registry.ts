@@ -16,6 +16,7 @@ const TECH_REGISTRY = {
   'Tests fonctionnels': { color: '#15803D' },
   'Tests de régression': { color: '#3A86FF' },
   'Intégration et tests d’API REST': { color: '#00F5D4' },
+  BrowserStack: { color: '#FF5252' },
 
   // ===== Bug tracking / collaboration =====
   Jira: { color: '#00A6FB' },

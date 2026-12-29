@@ -104,6 +104,7 @@ export const resumeConfig: ResumeConfig = {
         { name: 'Jira', featured: true },
         { name: 'Confluence', featured: true },
         { name: 'Postman', featured: true },
+        { name: 'BrowserStack', featured: true },
         { name: 'Git', color: '#15803D', featured: true },
         { name: 'Agile/Scrum', featured: true },
         { name: 'Docker', featured: true },
@@ -407,7 +408,10 @@ export const resumeConfig: ResumeConfig = {
     },
     {
       school: { en: 'Saint Gabriel Campus', fr: 'Campus Saint Gabriel' },
-      degree: { en: 'BTS - International Trade', fr: 'BTS - Commerce International' },
+      degree: {
+        en: 'BTS - International Trade & Logistics',
+        fr: 'BTS - Commerce International & Logistique',
+      },
       city: { en: 'St. Laurent, FR', fr: 'St. Laurent, FR' },
       period: '2007 - 2010',
     },
